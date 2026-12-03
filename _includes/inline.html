@@ -1,0 +1,2 @@
+{%- capture _t %}{{ include.text | markdownify }}{% endcapture -%}
+{{- _t | strip | remove_first: "<p>" | replace: "</p>", "" -}}

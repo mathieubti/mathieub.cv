@@ -1,14 +1,36 @@
-# The Docker image that will be used to build your app
-image: ruby:latest
-create-pages:
-  pages:
-    # The folder that contains the files to be exposed at the Page URL
-    publish: public
+image: ruby:4.0
+
+workflow:
   rules:
-    # This ensures that only pushes to the default branch will trigger
-    # a pages deploy
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+variables:
+  JEKYLL_ENV: production
+  BUNDLE_PATH: vendor/bundle
+  LANG: C.UTF-8
+
+cache:
+  key: gems-ruby-4.0
+  paths: [vendor/bundle]
+
+before_script:
+  - bundle install --jobs 4
+
+test:
+  stage: test
   script:
-    - gem install bundler
-    - bundle install
-    - bundle exec jekyll build -d public
+    - bundle exec jekyll build -d test-site
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+deploy-pages:
+  stage: deploy
+  script:
+    - ruby scripts/ci_config.rb
+    - bundle exec jekyll build -d public --config _config.yml,_config.ci.yml
+  pages: true
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
