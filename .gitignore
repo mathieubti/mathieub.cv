@@ -1,5 +1,6 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+_site/
+public/
+test-site/
+vendor/
+.jekyll-cache/
+_config.ci.yml
