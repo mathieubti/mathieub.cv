@@ -1,0 +1,210 @@
+---
+layout: default
+---
+{%- assign s = site.data.site -%}
+{%- assign c = s.contact -%}
+{%- assign has_contact = false -%}
+{%- if c.email and c.email != "" %}{% assign has_contact = true %}{% endif -%}
+{%- if c.form_action and c.form_action != "" %}{% assign has_contact = true %}{% endif -%}
+
+<!-- ============ HÉROS ============ -->
+<div class="heros">
+  {%- if s.hero.status != "" %}<p class="statut-ligne"><span class="led"></span> {{ s.hero.status | escape }}</p>{% endif %}
+  <h1>{{ s.hero.h1_start | escape }} <span class="k-sec">{{ s.hero.h1_green | escape }}</span>{{ s.hero.h1_middle | escape }} <span class="k-ch">{{ s.hero.h1_orange | escape }}</span></h1>
+  <p class="dec">{{ s.hero.text | escape }}</p>
+  <div class="actions">
+    {%- if has_contact %}<a href="#contact" class="btn btn-sec">{{ s.hero.button_primary | escape }}</a>{% endif %}
+    {%- if s.domains.title != "" %}<a href="#domaines" class="btn btn-neutre">{{ s.hero.button_secondary | escape }}</a>{% endif %}
+  </div>
+  {%- if s.hero.pills.size > 0 %}
+  <div class="pills">
+    {%- for p in s.hero.pills %}
+    <span class="pill{% if p.tone == 'orange' %} ck{% endif %}"><b aria-hidden="true">{{ p.icon }}</b> {{ p.text | escape }}</span>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</div>
+
+<!-- ============ CONSOLE ============ -->
+{%- if s.console.scenes.size > 0 %}
+<div class="console-zone">
+  <div class="panneau">
+    <div class="panneau-barre">
+      <span class="pdot" style="background:#ff5f57"></span>
+      <span class="pdot" style="background:#febc2e"></span>
+      <span class="pdot" style="background:#28c840"></span>
+      <span class="panneau-titre">{{ s.console.title | escape }}</span>
+    </div>
+    <div class="panneau-corps" id="console-demo" aria-hidden="true">
+      {%- for sc in s.console.scenes %}
+      <div class="sc-scene">
+        <div class="sc-item"><span class="qc">&gt;</span> <span class="qq">{{ sc.question | escape }}</span></div>
+        {%- for a in sc.answers %}
+        <div class="sc-item qr"><span class="{{ a.kind | default: 'ok' }}">{% if a.kind == 'warn' %}⚠{% else %}✓{% endif %}</span> {{ a.text | escape }}{% if forloop.last %}<span class="cur"></span>{% endif %}</div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="panneau-pied">{{ s.console.footer | escape }}</div>
+  </div>
+</div>
+{%- endif %}
+
+<div class="wrap">
+
+  {%- if s.domains.title != "" %}
+  <section class="bloc revele" id="domaines">
+    <p class="sur">{{ s.domains.label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ s.domains.title | escape }}</h2>
+    <p class="chap">{{ s.domains.intro | escape }}</p>
+    <div class="grille-6">
+      {%- for d in s.domains.items %}
+      <div class="dcarte"><div class="dtete"><span class="dic" aria-hidden="true">{{ d.icon }}</span><span class="eti" aria-hidden="true">{{ d.code | escape }}</span></div><h3>{{ d.title | escape }}</h3><p>{{ d.text | escape }}</p></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.method.title != "" %}
+  <section class="bloc revele" id="methode">
+    <p class="sur">{{ s.method.label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ s.method.title | escape }}</h2>
+    <p class="chap">{{ s.method.intro | escape }}</p>
+    <div class="etapes">
+      {%- for e in s.method.steps %}
+      <div class="etape"><span class="num">{{ e.code | escape }}</span><h3>{{ e.title | escape }}</h3><p>{{ e.text | escape }}</p></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.about.title != "" %}
+  {%- assign a = s.about %}
+  <section class="bloc revele" id="apropos">
+    <p class="sur">{{ a.label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ a.title | escape }}</h2>
+    <div class="apropos">
+      <div class="portrait-cadre">
+        {%- if a.photo != "" and a.photo %}
+        <img src="{{ a.photo | relative_url }}" alt="{{ a.photo_alt | escape }}" width="480" height="600">
+        {%- else %}
+        <div class="portrait-slot">{{ a.photo_placeholder | escape | newline_to_br }}</div>
+        {%- endif %}
+        <div class="nom">{{ a.person_name | escape }}</div>
+        <div class="role">{{ a.person_role | escape }}</div>
+      </div>
+      <div class="bio">
+        {{ a.bio | markdownify }}
+        {%- if a.area_text != "" %}
+        <div class="zone-service">
+          <span class="zi" aria-hidden="true">{{ a.area_icon }}</span>
+          <span><b>{{ a.area_label | escape }}</b> {{ a.area_text | escape }}</span>
+        </div>
+        {%- endif %}
+        {%- if a.skills.size > 0 %}
+        <div class="tableau-spheres">
+          <div class="ts-entete"><span>{{ a.skills_title | escape }}</span><span>{{ a.skills_level_label | escape }}</span></div>
+          <ul>
+            {%- for k in a.skills %}
+            <li><span>{{ k.name | escape }}</span><span>{{ k.level | escape }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.testimonial.quote != "" %}
+  <section class="bloc revele" id="temoignage">
+    <p class="sur">{{ s.testimonial.label | escape }} <span class="lr"></span></p>
+    <div class="temoignage-carte">
+      <blockquote>{{ s.testimonial.quote | escape }}</blockquote>
+      <p class="qui">{{ s.testimonial.author | escape }}</p>
+      {%- if s.testimonial.placeholder_note != "" %}<p class="note-place">{{ s.testimonial.placeholder_note | escape }}</p>{% endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.pricing.plans.size > 0 %}
+  <section class="bloc revele" id="tarifs">
+    <p class="sur">{{ s.pricing.label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ s.pricing.title | escape }}</h2>
+    <p class="chap">{% include inline.html text=s.pricing.intro %}</p>
+    <div class="tarifs">
+      {%- for p in s.pricing.plans %}
+      <div class="tarif{% if p.featured %} mise-avant{% endif %}">
+        {%- if p.featured and p.badge != "" %}<span class="ruban">{{ p.badge | escape }}</span>{% endif %}
+        <h3>{{ p.name | escape }}</h3>
+        <span class="gamme">{{ p.range | escape }}</span>
+        <p>{{ p.text | escape }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if s.pricing.note != "" %}<p class="note-tarifs"><span class="ni" aria-hidden="true">{{ s.pricing.note_icon }}</span> {{ s.pricing.note | escape }}</p>{% endif %}
+  </section>
+  {%- endif %}
+
+  {%- if s.guarantees.items.size > 0 %}
+  <section class="bloc revele" id="garanties">
+    <p class="sur">{{ s.guarantees.label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ s.guarantees.title | escape }}</h2>
+    <div class="grille-3">
+      {%- for g in s.guarantees.items %}
+      <div class="gcarte"><span class="gic" aria-hidden="true">{{ g.icon }}</span><div><h3>{{ g.title | escape }}</h3><p>{{ g.text | escape }}</p></div></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.faq.items.size > 0 %}
+  <section class="bloc revele" id="faq">
+    <p class="sur">{{ s.faq.label | escape }} <span class="lr"></span></p>
+    <div class="faq-liste">
+      {%- for f in s.faq.items %}
+      <details class="faq">
+        <summary><span class="qnum">Q{{ forloop.index }}</span> {{ f.q | escape }} <span class="chevron" aria-hidden="true">›</span></summary>
+        <p class="reponse">{{ f.a | escape }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if has_contact %}
+  <section class="bloc revele" id="contact" style="border-bottom:none;">
+    <div class="contact-cadre">
+      <div class="contact-gauche">
+        <p class="sur"><span class="led"></span> {{ c.label | escape }}</p>
+        <h2>{{ c.title | escape }}</h2>
+        <p>{{ c.text | escape }}</p>
+        <div class="contact-infos">
+          {%- if c.email != "" and c.email %}<span><span aria-hidden="true">✉</span> <b><a href="mailto:{{ c.email | escape }}" style="color:inherit">{{ c.email | escape }}</a></b></span>{% endif %}
+          {%- for i in c.infos %}
+          <span><span aria-hidden="true">{{ i.icon }}</span> <span>{% include inline.html text=i.text %}</span></span>
+          {%- endfor %}
+        </div>
+      </div>
+      <form class="formulaire" id="contact-form"
+        {%- if c.form_action != "" and c.form_action %} action="{{ c.form_action | escape }}" method="post"{% else %} action="mailto:{{ c.email | escape }}" data-mailto="{{ c.email | escape }}" data-sujet="{{ c.form.mail_subject | escape }}"{% endif %}>
+        <div>
+          <label for="f-nom">{{ c.form.name_label | escape }}</label>
+          <input type="text" id="f-nom" name="nom" autocomplete="given-name" required>
+        </div>
+        <div>
+          <label for="f-courriel">{{ c.form.email_label | escape }}</label>
+          <input type="email" id="f-courriel" name="courriel" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="f-message">{{ c.form.message_label | escape }}</label>
+          <textarea id="f-message" name="message" required placeholder="{{ c.form.message_placeholder | escape }}"></textarea>
+        </div>
+        <button type="submit" class="btn btn-sec">{{ c.form.submit | escape }}</button>
+      </form>
+      <p class="envoye" id="envoye" role="status">{{ c.form.sent | escape }}</p>
+    </div>
+  </section>
+  {%- endif %}
+
+</div>

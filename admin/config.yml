@@ -1,0 +1,950 @@
+---
+layout: null
+sitemap: false
+---
+backend:
+  name: gitlab
+  repo: {{ site.cms.repo | jsonify }}
+  branch: {{ site.cms.branch | jsonify }}
+{%- if site.cms.gitlab_url != "https://gitlab.com" %}
+  base_url: {{ site.cms.gitlab_url | jsonify }}
+  api_root: {{ site.cms.gitlab_url | append: "/api/v4" | jsonify }}
+{%- endif %}
+{%- if site.cms.app_id and site.cms.app_id != "" %}
+  auth_type: pkce
+  app_id: {{ site.cms.app_id | jsonify }}
+{%- endif %}
+
+app_title: "Éditeur du site"
+logo:
+  src: {{ '/assets/favicon.svg' | relative_url | jsonify }}
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: site
+    label: "Mon site"
+    files:
+      - name: contenu
+        label: "Contenu du site"
+        file: _data/site.yml
+        fields:
+          - name: theme
+            label: "Apparence du site"
+            widget: select
+            default: jour
+            options:
+              - { label: "Jour (clair, crème et vert) — par défaut", value: jour }
+              - { label: "Nuit (sombre, encre bleutée et vert menthe)", value: nuit }
+              - { label: "Minuit (sombre, bleu profond, cyan et orange)", value: minuit }
+              - { label: "Forêt (sombre, vert profond, sauge et or)", value: foret }
+              - { label: "Aubergine (sombre, prune, rose et turquoise)", value: aubergine }
+              - { label: "Ardoise (sombre, graphite et ambre)", value: ardoise }
+              - { label: "Terminal (noir, vert phosphore, police mono)", value: terminal }
+          - name: name
+
+            label: Nom affiché (en-tête et pied de page)
+
+            widget: string
+
+
+          - name: tagline
+
+            label: Sous-titre du logo
+
+            widget: string
+
+
+          - name: logo_emoji
+
+            label: Icône du logo (emoji)
+
+            widget: string
+
+
+          - name: title
+
+            label: Titre de l'onglet du navigateur
+
+            widget: string
+
+
+          - name: description
+
+            label: Description (pour Google)
+
+            widget: text
+
+
+          - name: og_title
+
+            label: Titre quand on partage le lien
+
+            widget: string
+
+
+          - name: og_image
+
+            label: Image de partage (1200×630)
+
+            widget: image
+
+            required: false
+
+
+          - name: trust_bar
+
+            label: Barre de confiance (haut de page)
+
+            widget: list
+
+            field:
+
+              name: v
+
+              label: Barre de confiance (haut de page)
+
+              widget: string
+
+
+          - name: menu
+
+            label: Mots du menu
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: domains
+
+              label: Domaines
+
+              widget: string
+
+            - name: method
+
+              label: Méthode
+
+              widget: string
+
+            - name: about
+
+              label: À propos
+
+              widget: string
+
+            - name: pricing
+
+              label: Tarifs
+
+              widget: string
+
+            - name: faq
+
+              label: FAQ
+
+              widget: string
+
+            - name: contact
+
+              label: Bouton contact
+
+              widget: string
+
+          - name: hero
+
+            label: Haut de page (héros)
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: status
+
+              label: Ligne de disponibilité
+
+              widget: string
+
+            - name: h1_start
+
+              label: 'Titre : début'
+
+              widget: string
+
+            - name: h1_green
+
+              label: 'Titre : mots en vert'
+
+              widget: string
+
+            - name: h1_middle
+
+              label: 'Titre : milieu'
+
+              widget: string
+
+            - name: h1_orange
+
+              label: 'Titre : mots en orange'
+
+              widget: string
+
+            - name: text
+
+              label: Texte d'introduction
+
+              widget: text
+
+            - name: button_primary
+
+              label: Bouton principal (contact)
+
+              widget: string
+
+            - name: button_secondary
+
+              label: Bouton secondaire
+
+              widget: string
+
+            - name: pills
+
+              label: Pastilles
+
+              widget: list
+
+              fields:
+
+              - name: icon
+
+                label: Icône
+
+                widget: string
+
+              - name: text
+
+                label: Texte
+
+                widget: string
+
+              - name: tone
+
+                label: Couleur
+
+                widget: select
+
+                options:
+
+                - label: Vert
+
+                  value: green
+
+                - label: Orange
+
+                  value: orange
+
+                default: green
+
+              collapsed: true
+
+              summary: '{{fields.icon}} {{fields.text}}'
+
+          - name: console
+
+            label: Console animée
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: title
+
+              label: Titre de la fenêtre
+
+              widget: string
+
+            - name: footer
+
+              label: Bas de la fenêtre
+
+              widget: string
+
+            - name: scenes
+
+              label: Scènes
+
+              widget: list
+
+              fields:
+
+              - name: question
+
+                label: Question
+
+                widget: string
+
+              - name: answers
+
+                label: Réponses
+
+                widget: list
+
+                fields:
+
+                - name: kind
+
+                  label: Type
+
+                  widget: select
+
+                  options:
+
+                  - label: Succès ✓
+
+                    value: ok
+
+                  - label: Alerte ⚠
+
+                    value: warn
+
+                  default: ok
+
+                - name: text
+
+                  label: Texte
+
+                  widget: string
+
+                collapsed: true
+
+                summary: '{{fields.text}}'
+
+              collapsed: true
+
+              summary: '{{fields.question}}'
+
+          - name: domains
+
+            label: Domaines d'intervention
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre (vide = section masquée)
+
+              widget: string
+
+              required: false
+
+            - name: intro
+
+              label: Introduction
+
+              widget: text
+
+            - name: items
+
+              label: Domaines
+
+              widget: list
+
+              fields:
+
+              - name: icon
+
+                label: Icône
+
+                widget: string
+
+              - name: code
+
+                label: Code
+
+                widget: string
+
+              - name: title
+
+                label: Titre
+
+                widget: string
+
+              - name: text
+
+                label: Texte
+
+                widget: text
+
+              collapsed: true
+
+              summary: '{{fields.icon}} {{fields.title}}'
+
+          - name: method
+
+            label: Méthode
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre (vide = section masquée)
+
+              widget: string
+
+              required: false
+
+            - name: intro
+
+              label: Introduction
+
+              widget: text
+
+            - name: steps
+
+              label: Étapes
+
+              widget: list
+
+              fields:
+
+              - name: code
+
+                label: Code
+
+                widget: string
+
+              - name: title
+
+                label: Titre
+
+                widget: string
+
+              - name: text
+
+                label: Texte
+
+                widget: text
+
+              collapsed: true
+
+              summary: '{{fields.title}}'
+
+          - name: about
+
+            label: À propos
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre (vide = section masquée)
+
+              widget: string
+
+              required: false
+
+            - name: photo
+
+              label: Portrait (format 4:5)
+
+              widget: image
+
+              required: false
+
+            - name: photo_alt
+
+              label: Description de la photo
+
+              widget: string
+
+            - name: photo_placeholder
+
+              label: Texte de l'emplacement photo
+
+              widget: text
+
+            - name: person_name
+
+              label: Prénom Nom
+
+              widget: string
+
+            - name: person_role
+
+              label: Rôle
+
+              widget: string
+
+            - name: bio
+
+              label: Présentation
+
+              widget: text
+
+              hint: Séparez les paragraphes par une ligne vide. **gras** met en valeur.
+
+            - name: area_icon
+
+              label: Icône de la zone
+
+              widget: string
+
+            - name: area_label
+
+              label: 'Zone : étiquette'
+
+              widget: string
+
+            - name: area_text
+
+              label: 'Zone : texte (vide = masqué)'
+
+              widget: text
+
+              required: false
+
+            - name: skills_title
+
+              label: Titre du tableau
+
+              widget: string
+
+            - name: skills_level_label
+
+              label: Étiquette de la colonne niveau
+
+              widget: string
+
+            - name: skills
+
+              label: Compétences
+
+              widget: list
+
+              fields:
+
+              - name: name
+
+                label: Compétence
+
+                widget: string
+
+              - name: level
+
+                label: Niveau
+
+                widget: string
+
+              collapsed: true
+
+              summary: '{{fields.name}}'
+
+          - name: testimonial
+
+            label: Témoignage
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: quote
+
+              label: Citation (vide = section masquée)
+
+              widget: text
+
+              required: false
+
+            - name: author
+
+              label: Auteur
+
+              widget: string
+
+            - name: placeholder_note
+
+              label: Note d'aide (à vider avant la mise en ligne)
+
+              widget: text
+
+              required: false
+
+          - name: pricing
+
+            label: Tarifs
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre
+
+              widget: string
+
+            - name: intro
+
+              label: Introduction
+
+              widget: text
+
+            - name: plans
+
+              label: Formules (liste vide = section masquée)
+
+              widget: list
+
+              fields:
+
+              - name: name
+
+                label: Nom
+
+                widget: string
+
+              - name: range
+
+                label: Durée et prix
+
+                widget: string
+
+              - name: text
+
+                label: Texte
+
+                widget: text
+
+              - name: featured
+
+                label: Mettre en avant
+
+                widget: boolean
+
+                default: false
+
+              - name: badge
+
+                label: Ruban (si mise en avant)
+
+                widget: string
+
+                required: false
+
+              collapsed: true
+
+              required: false
+
+              summary: '{{fields.name}}'
+
+            - name: note_icon
+
+              label: Icône de la note
+
+              widget: string
+
+            - name: note
+
+              label: Note sous les tarifs
+
+              widget: text
+
+              required: false
+
+          - name: guarantees
+
+            label: Garanties
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre
+
+              widget: string
+
+            - name: items
+
+              label: Garanties (liste vide = section masquée)
+
+              widget: list
+
+              fields:
+
+              - name: icon
+
+                label: Icône
+
+                widget: string
+
+              - name: title
+
+                label: Titre
+
+                widget: string
+
+              - name: text
+
+                label: Texte
+
+                widget: text
+
+              collapsed: true
+
+              required: false
+
+              summary: '{{fields.icon}} {{fields.title}}'
+
+          - name: faq
+
+            label: Questions fréquentes
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: items
+
+              label: Questions (liste vide = section masquée)
+
+              widget: list
+
+              fields:
+
+              - name: q
+
+                label: Question
+
+                widget: string
+
+              - name: a
+
+                label: Réponse
+
+                widget: text
+
+              collapsed: true
+
+              required: false
+
+              summary: '{{fields.q}}'
+
+          - name: contact
+
+            label: Contact
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: email
+
+              label: Courriel (vide + pas de service = contact masqué)
+
+              widget: string
+
+              required: false
+
+            - name: form_action
+
+              label: Adresse d'un service de formulaire (facultatif)
+
+              widget: string
+
+              required: false
+
+              hint: Ex. Formspree ou Netlify Forms. Si vide, le formulaire ouvre le courriel du visiteur.
+
+            - name: label
+
+              label: Petit titre
+
+              widget: string
+
+            - name: title
+
+              label: Titre
+
+              widget: string
+
+            - name: text
+
+              label: Texte
+
+              widget: text
+
+            - name: infos
+
+              label: Informations
+
+              widget: list
+
+              fields:
+
+              - name: icon
+
+                label: Icône
+
+                widget: string
+
+              - name: text
+
+                label: Texte (**gras** possible)
+
+                widget: string
+
+              collapsed: true
+
+              summary: '{{fields.icon}} {{fields.text}}'
+
+            - name: form
+
+              label: Formulaire
+
+              widget: object
+
+              collapsed: true
+
+              fields:
+
+              - name: name_label
+
+                label: Champ prénom
+
+                widget: string
+
+              - name: email_label
+
+                label: Champ courriel
+
+                widget: string
+
+              - name: message_label
+
+                label: Champ message
+
+                widget: string
+
+              - name: message_placeholder
+
+                label: Exemple dans le champ message
+
+                widget: string
+
+              - name: submit
+
+                label: Bouton d'envoi
+
+                widget: string
+
+              - name: mail_subject
+
+                label: Objet du courriel
+
+                widget: string
+
+              - name: sent
+
+                label: Message de confirmation
+
+                widget: string
+
+          - name: footer
+
+            label: Pied de page
+
+            widget: object
+
+            collapsed: true
+
+            fields:
+
+            - name: text
+
+              label: Texte
+
+              widget: string
+
+            - name: tagline
+
+              label: Slogan
+
+              widget: string
+

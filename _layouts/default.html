@@ -1,0 +1,69 @@
+{%- assign s = site.data.site -%}
+{%- assign c = s.contact -%}
+{%- assign has_contact = false -%}
+{%- if c.email and c.email != "" %}{% assign has_contact = true %}{% endif -%}
+{%- if c.form_action and c.form_action != "" %}{% assign has_contact = true %}{% endif -%}
+{%- assign home = "/" | relative_url -%}
+{%- assign theme = s.theme | default: "jour" -%}
+{%- unless theme == "jour" or theme == "nuit" or theme == "minuit" or theme == "foret" or theme == "aubergine" or theme == "ardoise" or theme == "terminal" %}{% assign theme = "jour" %}{% endunless -%}
+{%- assign page_title = page.title | default: s.title -%}
+{%- assign og_img = s.og_image -%}
+<!doctype html>
+<html lang="fr-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {{ s.name | escape }}{% else %}{{ s.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page.summary | default: s.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | default: s.og_title | escape }}">
+  <meta property="og:description" content="{{ page.summary | default: s.description | escape }}">
+  {%- if og_img != "" and og_img %}
+  <meta property="og:image" content="{{ og_img | absolute_url }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="theme-{{ theme }}">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  {%- if s.trust_bar.size > 0 %}
+  <div class="barre-conf">
+    {%- for t in s.trust_bar %}
+    <span>{{ t | escape }}</span>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="{{ home }}">
+        <span class="logo-badge" aria-hidden="true">{{ s.logo_emoji }}</span>
+        <span>{{ s.name | escape }}<small>{{ s.tagline | escape }}</small></span>
+      </a>
+      <nav class="menu-liens" id="menu" aria-label="Menu principal">
+        {%- if s.domains.title != "" %}<a href="{{ home }}#domaines">{{ s.menu.domains | escape }}</a>{% endif %}
+        {%- if s.method.title != "" %}<a href="{{ home }}#methode">{{ s.menu.method | escape }}</a>{% endif %}
+        {%- if s.about.title != "" %}<a href="{{ home }}#apropos">{{ s.menu.about | escape }}</a>{% endif %}
+        {%- if s.pricing.plans.size > 0 %}<a href="{{ home }}#tarifs">{{ s.menu.pricing | escape }}</a>{% endif %}
+        {%- if s.faq.items.size > 0 %}<a href="{{ home }}#faq">{{ s.menu.faq | escape }}</a>{% endif %}
+        {%- assign extra = site.pages | where: "show_in_menu", true | sort: "order" %}
+        {%- for p in extra %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endfor %}
+        {%- if has_contact %}<a class="cta" href="{{ home }}#contact">{{ s.menu.contact | escape }}</a>{% endif %}
+      </nav>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main">{{ content }}</main>
+
+  <footer>
+    <span><b>{{ s.name | escape }}</b> · {{ s.footer.text | escape }} · © {{ site.time | date: "%Y" }}</span>
+    <span class="st"><span class="led"></span> {{ s.footer.tagline | escape }}</span>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>
