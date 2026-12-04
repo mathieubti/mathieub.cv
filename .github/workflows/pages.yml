@@ -1,0 +1,51 @@
+# Publie le site sur GitHub Pages à chaque changement sur la branche principale,
+# et chaque jour (pour faire paraître les épisodes de la BD dont la date est arrivée).
+# Réglage requis une fois : Settings > Pages > Source = « GitHub Actions ».
+name: Publier sur GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "17 9 * * *"   # tous les jours, 9 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Réglages du site
+        run: ruby scripts/ci_config.rb
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Construire
+        run: bundle exec jekyll build -d _site --config _config.yml,_config.ci.yml
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

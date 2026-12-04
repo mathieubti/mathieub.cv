@@ -1,0 +1,150 @@
+---
+layout: default
+---
+{%- assign b = site.data.bd -%}
+{%- assign all = site.episodes | sort: "number" -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}
+{%- for e in all %}{% if e.number < page.number %}{% assign prev = e %}{% endif %}{% if e.number > page.number and next == nil %}{% assign next = e %}{% endif %}{% endfor -%}
+<div class="bd-back wrap"><a href="{{ "/bd/" | relative_url }}">← Tous les épisodes de la BD</a></div>
+<article class="episode bd wrap">
+
+  <header class="ep-head" id="ep-head">
+    <p class="kicker">{{ b.series | escape }} · Épisode {% include num.html n=page.number %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="sub">{{ page.subtitle | escape }}</p>
+    <ul class="facts">
+      <li><b>Publié le</b> {% include date_fr.html date=page.date %}</li>
+      <li><b>Catégorie</b> {{ page.category | escape }}</li>
+      <li><b>Public</b> {{ page.audience | escape }}</li>
+      <li><b>Niveau</b> {{ page.level | escape }}</li>
+    </ul>
+  </header>
+
+  <figure class="comic" id="ep-comic">
+    <a href="{{ page.image | relative_url }}" target="_blank" rel="noopener" aria-label="Ouvrir l'image de la bande dessinée en grand (nouvel onglet)">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1312" height="1199">
+    </a>
+    <figcaption>{{ page.motto | escape }} · <a href="#transcription">Lire la BD en texte</a></figcaption>
+  </figure>
+
+  <section class="obj" id="ep-obj" aria-labelledby="objectif">
+    <h2 id="objectif">Ce qu'on apprend</h2>
+    <p>{{ page.objective | escape }}</p>
+    <ul class="check">
+      {%- for l in page.learn %}<li>{{ l | escape }}</li>{% endfor %}
+    </ul>
+    {%- assign note = content | strip %}{% capture vdate %}{% include date_fr.html date=page.verification.date %}{% endcapture %}{% assign vdate = vdate | strip %}{% if note != "" %}<div class="note-team">{{ content }}</div>{% endif %}
+  </section>
+
+  <section class="bsec" id="transcription" aria-labelledby="t-transcription">
+    <h2 id="t-transcription">Lire la bande dessinée</h2>
+    <p class="muted">Version texte complète, pour la lecture à voix haute ou avec un lecteur d'écran.</p>
+    <ol class="panels">
+      {%- for p in page.panels %}
+      <li>
+        <h3>Case {{ forloop.index }} · {{ p.title | escape }}</h3>
+        <p class="scene"><i>{{ p.scene | escape }}</i></p>
+        <p class="dial">{{ p.dialogue | escape }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="bsec" id="conseils" aria-labelledby="t-conseils">
+    <h2 id="t-conseils">Les conseils du Bouclier</h2>
+    <ol class="tips">
+      {%- for t in page.tips %}
+      <li class="tip {{ t.status }}">
+        <span class="tn" aria-hidden="true">{{ forloop.index }}</span>
+        <div>
+          <h3>{{ t.title | escape }} <span class="tag {{ t.status }}">{% if t.status == "verifie" %}Source officielle{% else %}Conseil général{% endif %}</span></h3>
+          <p>{{ t.text | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    <div class="after">
+      <h3>{{ page.after_title | escape }}</h3>
+      <p>{{ page.after_intro | escape }}</p>
+      <ol>
+        {%- for a in page.after %}
+        <li>{{ a.text | escape }} <span class="tag {{ a.status }}">{% if a.status == "verifie" %}Source officielle{% else %}Conseil général{% endif %}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bsec" id="quiz" aria-labelledby="t-quiz">
+    <h2 id="t-quiz">Teste tes connaissances</h2>
+    <p class="muted">{{ page.quiz.size }} questions, pour toute la famille. Il n'y a pas de piège : on apprend en essayant.</p>
+    <form class="quiz" novalidate>
+      {%- for q in page.quiz %}
+      {%- assign qi = forloop.index %}
+      <fieldset class="bq" data-answer="{{ q.answer }}">
+        <legend><span class="qn">Question {{ qi }} sur {{ page.quiz.size }}</span> {{ q.q | escape }}</legend>
+        {%- for o in q.options %}
+        <label class="opt"><input type="radio" name="q{{ qi }}" value="{{ forloop.index }}"> <span>{{ o | escape }}</span></label>
+        {%- endfor %}
+        <p class="explain" hidden data-explain="{{ q.explain | escape }}"></p>
+      </fieldset>
+      {%- endfor %}
+      <p class="quiz-actions">
+        <button type="submit" class="btn btn-sec">Vérifier mes réponses</button>
+        <button type="reset" class="btn btn-neutre">Recommencer</button>
+      </p>
+      <p class="score" role="status" aria-live="polite"></p>
+    </form>
+    <div class="quiz-static">
+      <h3>Réponses</h3>
+      <ol>
+        {%- for q in page.quiz %}{% assign idx = q.answer | minus: 1 %}
+        <li><b>{{ q.q | escape }}</b><br>Réponse : {{ q.options[idx] | escape }}<br><span class="muted">{{ q.explain | escape }}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bsec" id="memo-wrap" aria-labelledby="t-memo">
+    <h2 id="t-memo">Fiche mémo à imprimer</h2>
+    <div class="memo" id="memo">
+      <p class="memo-top">{{ b.series | escape }} · Épisode {% include num.html n=page.number %}</p>
+      <h3>{{ page.memo.title | escape }}</h3>
+      <p class="memo-tag">{{ page.memo.tagline | escape }}</p>
+      <ol class="memo-rules">
+        {%- for r in page.memo.rules %}<li>{{ r | escape }}</li>{% endfor %}
+      </ol>
+      <p class="memo-motto">{{ page.motto | upcase | escape }}</p>
+      <p class="memo-foot">{{ b.brand | escape }} · {{ b.motto | escape }}<br>Vérifié le {{ vdate }}</p>
+    </div>
+    <p class="noprint"><button type="button" class="btn btn-sec" data-print="memo">Imprimer la fiche</button></p>
+  </section>
+
+  <section class="bsec" id="ressources" aria-labelledby="t-res">
+    <h2 id="t-res">Pour aller plus loin : ressources officielles</h2>
+    <ul class="res">
+      {%- for r in page.resources %}
+      <li>
+        <p class="res-org">{{ r.org | escape }}</p>
+        <p><a href="{{ r.url }}" rel="noopener">{{ r.title | escape }}</a></p>
+        {%- if r.date != "" %}<p class="res-date">{{ r.date | escape }}</p>{% endif %}
+        <p class="muted">{{ r.note | escape }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <details class="verif">
+      <summary>Comment ces conseils ont été vérifiés (consultation du {{ vdate }})</summary>
+      <h3>Confirmé par des sources officielles</h3>
+      <ul>{% for c in page.verification.confirmed %}<li>{{ c | escape }}</li>{% endfor %}</ul>
+      <h3>Conseils généraux, non confirmés mot à mot</h3>
+      <ul>{% for c in page.verification.general %}<li>{{ c | escape }}</li>{% endfor %}</ul>
+      <h3>À savoir</h3>
+      <ul>{% for c in page.verification.caveats %}<li>{{ c | escape }}</li>{% endfor %}</ul>
+    </details>
+  </section>
+
+  <p class="bd-disc">{{ b.disclaimer | escape }}</p>
+  <nav class="pager" aria-label="Autres épisodes">
+    {%- if prev %}<a class="pg prev" href="{{ prev.url | relative_url }}"><small>← Épisode précédent</small>{{ prev.title | escape }}</a>{% else %}<span></span>{% endif %}
+    {%- if next %}<a class="pg next" href="{{ next.url | relative_url }}"><small>Épisode suivant →</small>{{ next.title | escape }}</a>{% else %}<span class="pg soon"><small>Prochain épisode</small>Chaque semaine, une nouvelle aventure !</span>{% endif %}
+  </nav>
+</article>

@@ -1,0 +1,28 @@
+# Texte de la bande dessinée « Les aventures du Bouclier ». Modifiable aussi dans l'éditeur (/admin/ > La BD).
+# Les épisodes eux-mêmes sont dans le dossier _episodes.
+# Une section d'accueil sans titre n'est pas affichée.
+
+series: Les aventures du Bouclier
+brand: BOUCLIER NUMÉRIQUE
+motto: Informer • Prévenir • Protéger
+tagline: Une bande dessinée par semaine pour apprendre en famille à déjouer les pièges du numérique.
+intro: Chaque semaine, une courte histoire en images, avec le robot Bouclier, pour reconnaître une fraude et savoir quoi faire. Pour les enfants dès 6 ans, les parents et les grands-parents — surtout ceux qui sont moins à l'aise avec la technologie.
+how:
+- icon: 📖
+  title: Une BD
+  text: Une histoire courte, des dialogues simples, aussi disponible en texte.
+- icon: 🛡️
+  title: Des conseils
+  text: Les bons réflexes, expliqués sans faire peur.
+- icon: ❓
+  title: Un quiz
+  text: Quelques questions pour vérifier ce qu'on a retenu, en famille.
+- icon: 🖨️
+  title: Une fiche
+  text: Un mémo à imprimer et à afficher sur le frigo.
+rss_label: Recevoir les nouveaux épisodes (flux RSS)
+disclaimer: 'Les exemples de messages et d''appels de cette bande dessinée sont fictifs et servent uniquement à l''éducation. Les conseils sont d''ordre général : en cas de doute ou de perte d''argent, contactez votre institution financière et les autorités compétentes.'
+home_label: BD hebdomadaire
+home_title: Les aventures du Bouclier
+home_intro: Chaque semaine, une courte bande dessinée pour reconnaître une fraude et savoir quoi faire — avec un quiz et une fiche à imprimer. Pour toute la famille, des enfants aux grands-parents.
+archive_intro: Une nouvelle aventure chaque semaine. Chaque épisode contient la bande dessinée, une version en texte, des conseils, un quiz et une fiche à imprimer.
