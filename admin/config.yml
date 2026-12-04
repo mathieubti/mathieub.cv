@@ -3,6 +3,11 @@ layout: null
 sitemap: false
 ---
 backend:
+{%- if site.cms.backend == "github" %}
+  name: github
+  repo: {{ site.cms.repo | jsonify }}
+  branch: {{ site.cms.branch | jsonify }}
+{%- else %}
   name: gitlab
   repo: {{ site.cms.repo | jsonify }}
   branch: {{ site.cms.branch | jsonify }}
@@ -13,6 +18,7 @@ backend:
 {%- if site.cms.app_id and site.cms.app_id != "" %}
   auth_type: pkce
   app_id: {{ site.cms.app_id | jsonify }}
+{%- endif %}
 {%- endif %}
 
 app_title: "Éditeur du site"
@@ -131,6 +137,12 @@ collections:
             - name: method
 
               label: Méthode
+
+              widget: string
+
+            - name: bd
+
+              label: La BD (laisser vide pour masquer le lien)
 
               widget: string
 
@@ -948,3 +960,283 @@ collections:
 
               widget: string
 
+{% raw %}
+  - name: episodes
+    label: 'BD : épisodes'
+    label_singular: Épisode
+    folder: _episodes
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "episode-{{fields.number}}-{{title}}"
+    media_folder: /assets/uploads/bd
+    public_folder: /assets/uploads/bd
+    summary: Épisode {{fields.number}} · {{fields.title}}
+    sortable_fields:
+    - number
+    - title
+    fields:
+    - name: number
+      label: Numéro de l'épisode
+      widget: number
+      value_type: int
+      min: 1
+    - name: title
+      label: Titre
+      widget: string
+    - name: subtitle
+      label: Sous-titre
+      widget: string
+    - name: date
+      label: Date de publication
+      widget: datetime
+      date_format: YYYY-MM-DD
+      time_format: false
+      hint: 'Une date future programme l''épisode : il apparaît à la première reconstruction du site après cette date.'
+    - name: category
+      label: Catégorie
+      widget: string
+    - name: audience
+      label: Public
+      widget: string
+    - name: level
+      label: Niveau
+      widget: string
+    - name: image
+      label: Image de la bande dessinée
+      widget: image
+      hint: Planche complète (idéalement 1312 × 1199 px, format .webp ou .png).
+    - name: image_alt
+      label: Texte alternatif de l'image (description détaillée)
+      widget: text
+    - name: summary
+      label: Résumé (liste des épisodes et partage)
+      widget: text
+    - name: objective
+      label: Objectif pédagogique
+      widget: text
+    - name: learn
+      label: Ce qu'on apprend (points)
+      widget: list
+      field:
+        name: v
+        label: Ce qu'on apprend (points)
+        widget: string
+    - name: motto
+      label: Règle finale du Bouclier
+      widget: string
+    - name: panels
+      label: 'Transcription : cases'
+      widget: list
+      fields:
+      - name: title
+        label: Titre de la case
+        widget: string
+      - name: scene
+        label: Description de la scène
+        widget: text
+      - name: dialogue
+        label: Dialogues
+        widget: text
+      collapsed: true
+      summary: '{{fields.title}}'
+    - name: tips
+      label: Conseils pratiques
+      widget: list
+      fields:
+      - name: title
+        label: Titre
+        widget: string
+      - name: text
+        label: Texte
+        widget: text
+      - &id001
+        name: status
+        label: Origine du conseil
+        widget: select
+        options:
+        - label: Confirmé par une source officielle
+          value: verifie
+        - label: Conseil général (non confirmé)
+          value: general
+        default: general
+      collapsed: true
+      summary: '{{fields.title}}'
+    - name: after_title
+      label: 'Encadré « et si… » : titre'
+      widget: string
+    - name: after_intro
+      label: 'Encadré : introduction'
+      widget: text
+    - name: after
+      label: 'Encadré : étapes'
+      widget: list
+      fields:
+      - name: text
+        label: Étape
+        widget: text
+      - *id001
+      collapsed: true
+      summary: '{{fields.text}}'
+    - name: quiz
+      label: Quiz
+      widget: list
+      fields:
+      - name: q
+        label: Question
+        widget: text
+      - name: options
+        label: Choix de réponse
+        widget: list
+        field:
+          name: v
+          label: Choix de réponse
+          widget: string
+      - name: answer
+        label: Numéro de la bonne réponse (1, 2, 3…)
+        widget: number
+        value_type: int
+        min: 1
+        max: 4
+      - name: explain
+        label: Explication
+        widget: text
+      collapsed: true
+      summary: '{{fields.q}}'
+    - name: memo
+      label: Fiche mémo
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Titre
+        widget: string
+      - name: tagline
+        label: Phrase d'accroche
+        widget: string
+      - name: rules
+        label: Règles (seulement des conseils confirmés)
+        widget: list
+        field:
+          name: v
+          label: Règles (seulement des conseils confirmés)
+          widget: string
+    - name: resources
+      label: Ressources officielles
+      widget: list
+      fields:
+      - name: org
+        label: Organisme
+        widget: string
+      - name: title
+        label: Titre de la page
+        widget: string
+      - name: url
+        label: Adresse (lien direct)
+        widget: string
+      - name: date
+        label: Date de publication ou de mise à jour
+        widget: string
+        required: false
+      - name: note
+        label: Ce qu'on y trouve
+        widget: text
+      collapsed: true
+      summary: '{{fields.org}} · {{fields.title}}'
+    - name: verification
+      label: Vérification des sources
+      widget: object
+      collapsed: true
+      fields:
+      - name: date
+        label: Date de la vérification
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+      - name: confirmed
+        label: Faits confirmés par des sources officielles
+        widget: list
+        field:
+          name: v
+          label: Faits confirmés par des sources officielles
+          widget: string
+      - name: general
+        label: Conseils généraux non confirmés
+        widget: list
+        field:
+          name: v
+          label: Conseils généraux non confirmés
+          widget: string
+        required: false
+      - name: caveats
+        label: À savoir (limites, pages inaccessibles…)
+        widget: list
+        field:
+          name: v
+          label: À savoir (limites, pages inaccessibles…)
+          widget: string
+        required: false
+    - name: next_suggestion
+      label: Idée pour le prochain épisode
+      widget: text
+      required: false
+    - name: body
+      label: Note de l'équipe (facultatif)
+      widget: markdown
+      required: false
+  - name: bd
+    label: 'BD : textes'
+    files:
+    - name: site
+      label: Textes de la BD
+      file: _data/bd.yml
+      fields:
+      - name: series
+        label: Titre de la série
+        widget: string
+      - name: brand
+        label: Nom du projet
+        widget: string
+      - name: motto
+        label: Devise
+        widget: string
+      - name: tagline
+        label: Phrase d'accroche de l'accueil
+        widget: text
+      - name: intro
+        label: Introduction
+        widget: text
+      - name: how
+        label: Les 4 blocs « comment ça marche »
+        widget: list
+        fields:
+        - name: icon
+          label: Icône
+          widget: string
+        - name: title
+          label: Titre
+          widget: string
+        - name: text
+          label: Texte
+          widget: text
+        collapsed: true
+        summary: '{{fields.title}}'
+      - name: rss_label
+        label: Texte du lien RSS
+        widget: string
+      - name: disclaimer
+        label: Avertissement (pied de page)
+        widget: text
+      - name: home_label
+        label: Petit titre de la section d'accueil
+        widget: string
+      - name: home_title
+        label: Titre de la section d'accueil (vide = section masquée)
+        widget: string
+      - name: home_intro
+        label: Texte de la section d'accueil
+        widget: text
+      - name: archive_intro
+        label: Texte de la page « Tous les épisodes »
+        widget: text
+{% endraw %}

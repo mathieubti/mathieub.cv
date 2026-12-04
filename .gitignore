@@ -4,4 +4,3 @@ test-site/
 vendor/
 .jekyll-cache/
 _config.ci.yml
-Gemfile.lock

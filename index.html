@@ -52,6 +52,19 @@ layout: default
 
 <div class="wrap">
 
+  {%- assign bd = site.data.bd -%}
+  {%- assign bd_eps = site.episodes | sort: "number" | reverse -%}
+  {%- if bd.home_title != "" and bd_eps.size > 0 %}
+  <section class="bloc revele bd" id="bd">
+    <p class="sur">{{ bd.home_label | escape }} <span class="lr"></span></p>
+    <h2 class="t-bloc">{{ bd.home_title | escape }}</h2>
+    <p class="chap">{{ bd.home_intro | escape }}</p>
+    {%- assign bd_last = bd_eps | slice: 0, 3 %}
+    {% include episode_grid.html eps=bd_last %}
+    <p class="bd-more"><a class="btn btn-neutre" href="{{ '/bd/' | relative_url }}">Tous les épisodes →</a> <a class="btn btn-neutre" href="{{ '/bd/feed.xml' | relative_url }}">{{ bd.rss_label | escape }}</a></p>
+  </section>
+  {%- endif %}
+
   {%- if s.domains.title != "" %}
   <section class="bloc revele" id="domaines">
     <p class="sur">{{ s.domains.label | escape }} <span class="lr"></span></p>

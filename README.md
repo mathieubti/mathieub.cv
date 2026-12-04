@@ -1,4 +1,4 @@
-# Techno Complice — site vitrine Jekyll (GitLab Pages)
+# Techno Complice — site vitrine Jekyll (GitLab Pages ou GitHub Pages)
 
 Le design « Jour protégé » (crème et vert) transformé en site Jekyll. Tout le texte se modifie dans un éditeur en ligne, sans toucher au code.
 
@@ -6,6 +6,12 @@ Le design « Jour protégé » (crème et vert) transformé en site Jekyll. Tout
 1. Créez un projet GitLab et déposez-y tout le contenu de ce dossier (à la racine du dépôt).
 2. Le fichier `.gitlab-ci.yml` construit et publie le site à chaque changement sur la branche principale.
 3. L'adresse du site apparaît dans **Déploiement > Pages**.
+
+## Mettre en ligne (GitHub Pages)
+1. Créez un dépôt GitHub et déposez-y tout le contenu de ce dossier.
+2. Une fois : **Settings > Pages > Source : GitHub Actions**.
+3. `.github/workflows/pages.yml` publie à chaque envoi sur `main` et chaque jour (épisodes programmés). Voir `BDreadme.md`.
+4. Éditeur : connexion par jeton d'accès personnel GitHub.
 
 ## Apparence (7 thèmes)
 Réglez `theme:` dans `_data/site.yml`, ou choisissez « Apparence du site » en haut de la fiche « Contenu du site » dans l'éditeur.
@@ -32,6 +38,19 @@ Par défaut, l'éditeur demande un jeton d'accès GitLab. Pour un bouton « Se c
 1. GitLab > votre profil > **Applications** > nouvelle application, cochez *Confidentielle : non* et la portée `api`.
 2. Adresse de redirection : `https://VOTRE-SITE/admin/`.
 3. Collez l'ID de l'application dans `_config.yml` (`cms.app_id`).
+
+## La BD hebdomadaire « Les aventures du Bouclier »
+Le site contient la BD : une section sur l'accueil (les 3 derniers épisodes), un lien « La BD » dans le menu, la page `/bd/` (tous les épisodes) et le flux RSS `/bd/feed.xml`. Les couleurs suivent le thème choisi.
+
+**Ajouter un épisode chaque semaine** (marche à suivre détaillée : `BDreadme.md`)
+- **En ligne** : `/admin/` > « BD : épisodes » > Nouvel épisode. Téléversez la planche et remplissez les champs.
+- **Dans le code** : copiez `docs/episode-modele.md` dans `_episodes/` (ex. `03-faux-conseiller-bancaire.md`) et déposez l'image dans `assets/uploads/bd/`.
+- `docs/PROMPT-HEBDO.md` : la consigne à donner chaque semaine à ChatGPT ou Claude pour obtenir le dossier et le fichier de l'épisode.
+- **Programmer** : mettez une date future. L'épisode paraît à la première reconstruction après cette date ; créez un pipeline planifié (GitLab > Build > Pipeline schedules, tous les jours) pour que ce soit automatique.
+
+Chaque conseil est étiqueté « Source officielle » ou « Conseil général » ; seuls les faits confirmés vont dans la fiche mémo. Les textes de la BD (accueil, devise, avertissement) se changent dans `/admin/` > « BD : textes » (`_data/bd.yml`). Pour masquer la BD de l'accueil, videz `home_title` ; pour retirer le lien du menu, videz « La BD » dans les mots du menu.
+
+À vérifier : la date de l'épisode 1 (26 novembre 2026) est une hypothèse.
 
 ## À personnaliser avant le partage
 1. **Courriel** : `contact.email` dans `_data/site.yml`. Tant que le courriel (ou le service de formulaire) est vide, la section contact, le bouton « Décrire mon besoin » et le lien du menu sont masqués.
