@@ -18,15 +18,21 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.title | default: s.og_title | escape }}">
   <meta property="og:description" content="{{ page.summary | default: s.description | escape }}">
-  {%- if og_img != "" and og_img %}
+  {%- if page.image_share %}
+  <meta property="og:image" content="{{ page.image_share | absolute_url }}">
+  {%- elsif og_img != "" and og_img %}
   <meta property="og:image" content="{{ og_img | absolute_url }}">
   {%- endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if site.episodes.size > 0 %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.data.bd.series | escape }}" href="{{ '/bd/feed.xml' | relative_url }}">
+  {%- endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- if site.episodes.size > 0 %}<link rel="stylesheet" href="{{ '/assets/css/bd.css' | relative_url }}">{% endif %}
 </head>
-<body class="theme-{{ theme }}">
+<body class="theme-{{ theme }}{% if page.layout == 'episode' %} is-episode{% endif %}">
   <a class="skip" href="#main">Aller au contenu</a>
 
   {%- if s.trust_bar.size > 0 %}
@@ -46,6 +52,7 @@
       <nav class="menu-liens" id="menu" aria-label="Menu principal">
         {%- if s.domains.title != "" %}<a href="{{ home }}#domaines">{{ s.menu.domains | escape }}</a>{% endif %}
         {%- if s.method.title != "" %}<a href="{{ home }}#methode">{{ s.menu.method | escape }}</a>{% endif %}
+        {%- if site.episodes.size > 0 and s.menu.bd != "" %}<a href="{{ '/bd/' | relative_url }}"{% if page.url contains '/bd/' %} aria-current="page"{% endif %}>{{ s.menu.bd | escape }}</a>{% endif %}
         {%- if s.about.title != "" %}<a href="{{ home }}#apropos">{{ s.menu.about | escape }}</a>{% endif %}
         {%- if s.pricing.plans.size > 0 %}<a href="{{ home }}#tarifs">{{ s.menu.pricing | escape }}</a>{% endif %}
         {%- if s.faq.items.size > 0 %}<a href="{{ home }}#faq">{{ s.menu.faq | escape }}</a>{% endif %}

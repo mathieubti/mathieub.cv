@@ -56,3 +56,56 @@ if (form && form.action && location.search.includes('envoye=1')) {
   const ok = document.getElementById('envoye');
   if (ok) { ok.classList.add('visible'); form.style.display = 'none'; }
 }
+
+// ===== BD : quiz et impression de la fiche =====
+// quiz : correction douce, avec explications
+document.querySelectorAll('form.quiz').forEach(form => {
+  const sets = [...form.querySelectorAll('fieldset.bq')];
+  const score = form.querySelector('.score');
+  const reset = () => {
+    sets.forEach(fs => {
+      fs.classList.remove('qok', 'qko');
+      const ex = fs.querySelector('.explain'); ex.hidden = true; ex.textContent = '';
+      fs.querySelectorAll('.opt').forEach(o => o.classList.remove('good', 'bad'));
+    });
+    score.textContent = '';
+  };
+  form.addEventListener('reset', reset);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bons = 0, repondu = 0;
+    sets.forEach(fs => {
+      const ans = fs.dataset.answer;
+      const ch = fs.querySelector('input:checked');
+      const ex = fs.querySelector('.explain');
+      fs.classList.remove('qok', 'qko');
+      fs.querySelectorAll('.opt').forEach(o => o.classList.remove('good', 'bad'));
+      if (!ch) { ex.hidden = false; ex.textContent = 'Choisis une réponse pour cette question.'; return; }
+      repondu++;
+      const bon = ch.value === ans;
+      if (bon) bons++;
+      fs.classList.add(bon ? 'qok' : 'qko');
+      fs.querySelector('input[value="' + ans + '"]').closest('.opt').classList.add('good');
+      if (!bon) ch.closest('.opt').classList.add('bad');
+      ex.hidden = false;
+      ex.textContent = (bon ? 'Bravo ! ' : 'Pas tout à fait. La bonne réponse est en vert. ') + ex.dataset.explain;
+    });
+    if (repondu < sets.length) {
+      score.textContent = 'Réponds aux ' + sets.length + ' questions pour voir ton résultat. (' + repondu + ' sur ' + sets.length + ' répondues)';
+    } else {
+      score.textContent = bons === sets.length
+        ? 'Bravo, ' + bons + ' sur ' + sets.length + ' ! Tu es un as du Bouclier.'
+        : bons + ' sur ' + sets.length + '. Relis les conseils et réessaie : on apprend en répétant !';
+    }
+  });
+});
+
+// impression de la fiche mémo seule
+document.querySelectorAll('[data-print="memo"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.body.classList.add('print-memo');
+    const done = () => { document.body.classList.remove('print-memo'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+});
