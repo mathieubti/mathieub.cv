@@ -1,7 +1,7 @@
 # Tout le texte du site est ici. Il se modifie aussi dans l'éditeur en ligne (/admin/).
 # Une section dont la liste est vide, ou dont le titre est vide, n'est pas affichée.
 
-theme: jour
+theme: terminal
 name: TECHNO COMPLICE
 tagline: conseil de confiance
 logo_emoji: 🛡️
