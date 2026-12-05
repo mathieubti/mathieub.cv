@@ -134,3 +134,6 @@ html:not(.js) .bd .quiz-static{display:block}
 .bd a.pg.soon,.theme-jour .bd a.pg.soon{color:var(--txt)}
 .bd .ep-body h3 a,.theme-jour .bd .ep-body h3 a{color:var(--txt)}
 .bd-back a,.theme-jour .bd-back a{color:var(--mut)}
+/* WCAG 2.2 · 2.5.8 taille des cibles */
+.bd-back a{display:inline-block;padding-block:.35rem;min-height:24px}
+.bd .opt input{width:1.5rem;height:1.5rem}

@@ -1,3 +1,24 @@
+// thème clair / sombre (choix mémorisé dans le navigateur)
+const themeBtn = document.getElementById('theme-toggle');
+if (themeBtn) {
+  const body = document.body;
+  const maj = () => {
+    const sombre = body.dataset.current === 'dark';
+    const lbl = sombre ? themeBtn.dataset.toLight : themeBtn.dataset.toDark;
+    themeBtn.setAttribute('aria-label', lbl); themeBtn.title = lbl;
+    themeBtn.setAttribute('aria-pressed', sombre ? 'true' : 'false');
+    themeBtn.firstElementChild.textContent = sombre ? '☀' : '☾';
+  };
+  maj();
+  themeBtn.addEventListener('click', () => {
+    const versSombre = body.dataset.current !== 'dark';
+    body.className = body.className.replace(/theme-\w+/, 'theme-' + (versSombre ? body.dataset.dark : body.dataset.light));
+    body.dataset.current = versSombre ? 'dark' : 'light';
+    try { localStorage.setItem('tc-theme', versSombre ? 'dark' : 'light'); } catch (e) {}
+    maj();
+  });
+}
+
 // menu mobile
 const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');
@@ -33,10 +54,21 @@ if (scenes.length) {
     scenes[i].querySelectorAll('.sc-item').forEach((it, k) =>
       setTimeout(() => it.classList.add('vis'), reduireMouvement ? 0 : 350 + k * 650));
   };
-  let scene = 0;
+  let scene = 0, enPause = false;
   montrerScene(scene);
   if (scenes.length > 1 && !reduireMouvement) {
-    setInterval(() => { scene = (scene + 1) % scenes.length; montrerScene(scene); }, 5200);
+    setInterval(() => { if (enPause) return; scene = (scene + 1) % scenes.length; montrerScene(scene); }, 5200);
+  }
+  // WCAG 2.2.2 : bouton pause pour l'animation automatique
+  const pb = document.getElementById('console-pause');
+  if (pb) {
+    if (reduireMouvement || scenes.length < 2) { pb.hidden = true; }
+    pb.addEventListener('click', () => {
+      enPause = !enPause;
+      pb.setAttribute('aria-pressed', String(enPause));
+      pb.setAttribute('aria-label', enPause ? pb.dataset.play : pb.dataset.pause);
+      pb.firstElementChild.textContent = enPause ? '▶' : '❚❚';
+    });
   }
 }
 
@@ -80,7 +112,7 @@ document.querySelectorAll('form.quiz').forEach(form => {
       const ex = fs.querySelector('.explain');
       fs.classList.remove('qok', 'qko');
       fs.querySelectorAll('.opt').forEach(o => o.classList.remove('good', 'bad'));
-      if (!ch) { ex.hidden = false; ex.textContent = 'Choisis une réponse pour cette question.'; return; }
+      if (!ch) { ex.hidden = false; ex.textContent = (form.dataset.pick || 'Choisis une réponse pour cette question.'); return; }
       repondu++;
       const bon = ch.value === ans;
       if (bon) bons++;
@@ -88,14 +120,14 @@ document.querySelectorAll('form.quiz').forEach(form => {
       fs.querySelector('input[value="' + ans + '"]').closest('.opt').classList.add('good');
       if (!bon) ch.closest('.opt').classList.add('bad');
       ex.hidden = false;
-      ex.textContent = (bon ? 'Bravo ! ' : 'Pas tout à fait. La bonne réponse est en vert. ') + ex.dataset.explain;
+      ex.textContent = (bon ? (form.dataset.ok || 'Bravo ! ') : (form.dataset.no || 'Pas tout à fait. La bonne réponse est en vert. ')) + ex.dataset.explain;
     });
     if (repondu < sets.length) {
-      score.textContent = 'Réponds aux ' + sets.length + ' questions pour voir ton résultat. (' + repondu + ' sur ' + sets.length + ' répondues)';
+      score.textContent = (form.dataset.need || '').replace(/\{t\}/g, sets.length).replace(/\{r\}/g, repondu);
     } else {
       score.textContent = bons === sets.length
-        ? 'Bravo, ' + bons + ' sur ' + sets.length + ' ! Tu es un as du Bouclier.'
-        : bons + ' sur ' + sets.length + '. Relis les conseils et réessaie : on apprend en répétant !';
+        ? (form.dataset.perfect || '').replace(/\{n\}/g, bons).replace(/\{t\}/g, sets.length)
+        : (form.dataset.retry || '').replace(/\{n\}/g, bons).replace(/\{t\}/g, sets.length);
     }
   });
 });

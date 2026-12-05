@@ -1,0 +1,27 @@
+# Text of the English comic pages. Also editable in the editor (/admin/ > Comic: English texts).
+# The episodes themselves are in the _episodes_en folder.
+
+series: The Adventures of Shield
+brand: DIGITAL SHIELD
+motto: Inform • Prevent • Protect
+tagline: One comic a week to learn, as a family, how to dodge the traps of the digital world.
+intro: Every week, a short story in pictures with the robot Shield, to recognize a scam and know what to do. For children aged 6 and up, parents and grandparents — especially those who are less comfortable with technology.
+how:
+- icon: 📖
+  title: A comic
+  text: A short story with simple dialogue, also available as text.
+- icon: 🛡️
+  title: Tips
+  text: The right reflexes, explained without scaring anyone.
+- icon: ❓
+  title: A quiz
+  text: A few questions to check what you remembered, as a family.
+- icon: 🖨️
+  title: A memo
+  text: A sheet to print and stick on the fridge.
+rss_label: Get new episodes (RSS feed)
+disclaimer: 'The example messages and calls in this comic are fictional and used for education only. The advice is general: if in doubt, or if you lost money, contact your financial institution and the proper authorities.'
+home_label: Weekly comic
+home_title: The Adventures of Shield
+home_intro: Every week, a short comic to recognize a scam and know what to do, with a quiz and a printable memo. For the whole family, from children to grandparents.
+archive_intro: A new adventure every week. Each episode includes the comic, a text version, tips, a quiz and a printable memo.

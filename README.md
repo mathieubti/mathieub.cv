@@ -13,6 +13,12 @@ Le design « Jour protégé » (crème et vert) transformé en site Jekyll. Tout
 3. `.github/workflows/pages.yml` publie à chaque envoi sur `main` et chaque jour (épisodes programmés). Voir `BDreadme.md`.
 4. Éditeur : connexion par jeton d'accès personnel GitHub.
 
+## Thème clair / sombre
+Un bouton rond ☾ / ☀ dans l'en-tête permet au visiteur de basculer entre deux thèmes. Son choix est mémorisé dans son navigateur.
+- Dans l'éditeur (`/admin/` > Mon site > Contenu du site) : **Thème clair**, **Thème sombre** et **Thème au premier affichage** (selon l'appareil du visiteur, toujours clair ou toujours sombre).
+- Dans le code, `_data/site.yml` : `theme`, `theme_dark`, `theme_mode` (`auto`, `clair` ou `sombre`).
+- N'importe lequel des 7 thèmes peut être utilisé comme thème clair ou sombre. Si les deux sont identiques, le bouton disparaît.
+
 ## Apparence (7 thèmes)
 Réglez `theme:` dans `_data/site.yml`, ou choisissez « Apparence du site » en haut de la fiche « Contenu du site » dans l'éditeur.
 
@@ -39,10 +45,18 @@ Par défaut, l'éditeur demande un jeton d'accès GitLab. Pour un bouton « Se c
 2. Adresse de redirection : `https://VOTRE-SITE/admin/`.
 3. Collez l'ID de l'application dans `_config.yml` (`cms.app_id`).
 
+## Site bilingue (français / anglais)
+- Français : `/` ; anglais : `/en/`. Un bouton **EN / FR** dans le menu change de langue sur chaque page (accueil, BD, pages légales).
+- **Textes français** : `_data/site.yml`. **Textes anglais** : `_data/site_en.yml` (mêmes champs). Dans l'éditeur : « Mon site » > « Contenu du site » et « Site anglais (textes) ».
+- Le **thème** (apparence), choisi dans `site.yml`, s'applique aux deux langues.
+- **Courriel et service de formulaire** : s'ils sont vides dans `site_en.yml`, ceux de `site.yml` sont utilisés.
+- **Ajouter une page** : créez `ma-page.md` (français, `lang: fr`) et `en/my-page.md` (anglais, `lang: en`), avec `alt_url` pointant vers l'autre version et `show_in_menu: true` pour l'afficher dans le menu.
+- Les textes de la BD sont dans `_data/bd.yml` et `_data/bd_en.yml`.
+
 ## La BD hebdomadaire « Les aventures du Bouclier »
 Le site contient la BD : une section sur l'accueil (les 3 derniers épisodes), un lien « La BD » dans le menu, la page `/bd/` (tous les épisodes) et le flux RSS `/bd/feed.xml`. Les couleurs suivent le thème choisi.
 
-**Ajouter un épisode chaque semaine** (marche à suivre détaillée : `BDreadme.md`)
+**Ajouter un épisode chaque semaine** (marche à suivre détaillée : `BDreadme.md`). Le site est bilingue : français `/bd/`, anglais `/en/bd/`
 - **En ligne** : `/admin/` > « BD : épisodes » > Nouvel épisode. Téléversez la planche et remplissez les champs.
 - **Dans le code** : copiez `docs/episode-modele.md` dans `_episodes/` (ex. `03-faux-conseiller-bancaire.md`) et déposez l'image dans `assets/uploads/bd/`.
 - `docs/PROMPT-HEBDO.md` : la consigne à donner chaque semaine à ChatGPT ou Claude pour obtenir le dossier et le fichier de l'épisode.
@@ -75,3 +89,10 @@ Puis ouvrez http://localhost:4000.
 - Éditeur : Sveltia CMS 5.1.0 (version fixée dans `admin/index.html`).
 - Adaptations par rapport à la maquette : boutons et textes d'étiquette légèrement assombris pour un meilleur contraste, contenu visible même sans JavaScript, lien « Aller au contenu ».
 - Langue : français seulement pour l'instant.
+
+## Accessibilité et conformité
+
+- Cible : WCAG 2.2 niveau AA. Vérifié le 2026-12-05 avec axe-core (0 violation, 14 pages × 7 thèmes), contrastes, clavier, 320 px, espacement du texte, tailles de cibles. Pas d'audit par un tiers ni d'essai avec lecteurs d'écran réels.
+- Pages à compléter avant la mise en ligne (les crochets `[à compléter]`) : `mentions-legales.md`, `confidentialite.md`, `accessibilite.md` et leurs versions dans `en/`. Ce sont des modèles, pas des avis juridiques.
+- Si vous ajoutez des témoins, des statistiques ou un service de formulaire, mettez à jour la politique de confidentialité (Loi 25).
+- La bande dessinée garde une transcription texte : conservez-la pour chaque nouvel épisode.
