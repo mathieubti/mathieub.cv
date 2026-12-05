@@ -21,9 +21,9 @@
 .bd .ep-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .bd .ep-body{padding:1rem 1.15rem 1.2rem}
 .bd .ep-meta{margin:0;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
-.bd .ep-body h3{margin:.3rem 0}
-.bd .ep-body h3 a{color:var(--txt);text-decoration:none}
-.bd .ep-body h3 a:hover{text-decoration:underline}
+.bd .ep-body :is(h2,h3){margin:.35rem 0 .45rem;font-size:1.28rem;font-weight:800;line-height:1.22;letter-spacing:-.015em;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.bd .ep-body :is(h2,h3) a{color:var(--secink);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .15s}
+.bd .ep-body :is(h2,h3) a:hover,.bd .ep-card:hover :is(h2,h3) a{text-decoration-color:currentColor}
 .bd .ep-body p{font-size:.92rem;color:var(--mut);margin:.3rem 0}
 .bd .ep-body .ep-cat{display:inline-block;margin-top:.5rem;font-family:ui-monospace,monospace;font-size:.68rem;font-weight:700;color:var(--ch-ink);background:var(--chbg);border:1px solid var(--warm-bd);border-radius:999px;padding:.1rem .65rem}
 .bd .how{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
@@ -132,7 +132,7 @@ html:not(.js) .bd .quiz-static{display:block}
 }
 .bd a.pg,.theme-jour .bd a.pg{color:var(--con-text)}
 .bd a.pg.soon,.theme-jour .bd a.pg.soon{color:var(--txt)}
-.bd .ep-body h3 a,.theme-jour .bd .ep-body h3 a{color:var(--txt)}
+.bd .ep-body :is(h2,h3) a,.theme-jour .bd .ep-body :is(h2,h3) a{color:var(--secink)}
 .bd-back a,.theme-jour .bd-back a{color:var(--mut)}
 /* WCAG 2.2 · 2.5.8 taille des cibles */
 .bd-back a{display:inline-block;padding-block:.35rem;min-height:24px}

@@ -8,10 +8,10 @@ plugins:
 # Éditeur en ligne. Service, repo, branche et serveur sont remplis automatiquement par GitLab CI ou GitHub Actions.
 cms:
   backend: gitlab   # gitlab ou github (rempli automatiquement par le CI)
-  repo: "mathieubti/mathieub-cv"
+  repo: "votre-nom/votre-projet"
   branch: main
   gitlab_url: "https://gitlab.com"
-  app_id: "21408821a199441fd1e6a52203b14d2b860f9923f088be74da388b0591a5469a"     # collez ici l'ID de votre application OAuth GitLab (voir README)
+  app_id: ""     # collez ici l'ID de votre application OAuth GitLab (voir README)
 
 # La BD hebdomadaire : un fichier par épisode dans _episodes (publié à sa date, voir README).
 collections:
