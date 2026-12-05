@@ -1,0 +1,163 @@
+# All the text of the English version of the site is here. It can also be edited in the online editor (/admin/ > English site).
+# The appearance (theme) is set in the French file, _data/site.yml, and applies to both languages.
+# A section with an empty list, or an empty title, is not displayed.
+
+name: "TECHNO COMPLICE"
+tagline: "trusted advice"
+logo_emoji: "🛡️"
+title: "Techno Complice — Trusted technology advice for families"
+description: "Trusted technology advisor for families and individuals: cybersecurity, backups, networks, devices. No jargon, no pressure, first conversation free."
+og_title: "Techno Complice — Technology under protection, explained with warmth"
+og_image: ""        # path of a 1200×630 image, e.g. /assets/uploads/preview.png
+
+trust_bar:
+  - "🔒 encrypted connection"
+  - "✓ no jargon"
+  - "✓ no hidden selling"
+  - "✓ 1st conversation free"
+
+menu:
+  domains: "Services"
+  method: "Method"
+  bd: "The comic"
+  about: "About"
+  pricing: "Pricing"
+  faq: "FAQ"
+  contact: "$ contact"
+
+hero:
+  status: "available — evenings & weekends"
+  h1_start: "Technology"
+  h1_green: "under protection"
+  h1_middle: ", explained with"
+  h1_orange: "warmth."
+  text: "A trusted advisor for you and your family: digital security, devices, networks, backups. In plain language, without judgment and without pressure — more peace of mind, less fear."
+  button_primary: "Describe my need →"
+  button_secondary: "Explore the services"
+  pills:
+    - { icon: "🔒", text: "confidential by default", tone: green }
+    - { icon: "✓", text: "0 % jargon", tone: green }
+    - { icon: "☕", text: "at your own pace", tone: orange }
+    - { icon: "📍", text: "Québec City area + remote", tone: orange }
+
+console:
+  title: "secure session 🔒"
+  footer: "🛡️ your questions stay confidential — always"
+  scenes:
+    - question: "“Are my photos safe?”"
+      answers:
+        - { kind: ok, text: "scan: 3,214 photos without a backup copy" }
+        - { kind: ok, text: "automatic backup turned on" }
+    - question: "“Is this email a scam?”"
+      answers:
+        - { kind: warn, text: "4 fraud signals detected — don't click" }
+        - { kind: ok, text: "explanation: look at the sender's address…" }
+    - question: "“Is our Wi-Fi well protected?”"
+      answers:
+        - { kind: ok, text: "stronger lock, guests isolated, all set" }
+        - { kind: ok, text: "and we explain how it works" }
+
+domains:
+  label: "Areas of help"
+  title: "Where I protect and support"
+  intro: "A trusted generalist rather than an expert in a single product: solid foundations in several areas to recognize your problem and point you in the right direction."
+  items:
+    - { icon: "🔒", code: "SEC-01", title: "Cybersecurity & privacy", text: "Recognize scams, secure your accounts and passwords, protect your privacy — simply explained." }
+    - { icon: "💾", code: "BAK-02", title: "Backups & homelab", text: "Family photos and documents never lost: automatic copies, centralized storage, peace of mind." }
+    - { icon: "📡", code: "NET-03", title: "Network & home Wi-Fi", text: "Fast, stable connection throughout the house, locked-down network, guests isolated from the family network." }
+    - { icon: "📱", code: "APP-04", title: "Apps & devices", text: "Phone, tablet, computer: clean setup, stress-free updates, confident use." }
+    - { icon: "🗂️", code: "BUR-05", title: "Office tools & organization", text: "Documents, spreadsheets, emails and digital archives: tidy files you can always find." }
+    - { icon: "🧠", code: "AI--06", title: "AI in everyday life", text: "Understand what artificial intelligence can — and should not — do in your family life." }
+
+method:
+  label: "Method"
+  title: "Three steps, no pressure"
+  intro: "From the first contact to your independence — my goal is not to create dependence."
+  steps:
+    - { code: "STEP-01", title: "We talk about your need", text: "Describe the problem in your own words. No technical terms needed — I translate." }
+    - { code: "STEP-02", title: "We choose the right help", text: "Advice, support or explanation: the most useful option, at the best cost, announced before we start." }
+    - { code: "STEP-03", title: "You become independent", text: "You leave understanding, able to do it yourself next time — and to prevent it." }
+
+about:
+  label: "About"
+  title: "An ally, not a salesperson"
+  photo: ""                       # e.g. /assets/uploads/portrait.jpg (4:5 format)
+  photo_alt: "Portrait"
+  photo_placeholder: "📷 PHOTO PLACEHOLDER\nyour portrait (4:5)\n– to be replaced –"
+  person_name: "Your First and Last Name"
+  person_role: "trusted tech advisor"
+  bio: |
+    Passionate about technology in all its forms — from app development to security and networks — I don't claim to be an expert in a single product. I know **enough about each world** to recognize your problem, avoid false leads and point you in the right direction.
+
+    What drives me: learning continuously and putting that knowledge at the service of families and people who find technology intimidating. You will always get a straight answer — when it's simple, when it's complex, and when it's plainly pointless.
+  area_icon: "📍"
+  area_label: "Area served:"
+  area_text: "the Québec City region and surroundings (to be specified), and remotely wherever there is a connection — by phone or video, depending on your comfort."
+  skills_title: "Areas of expertise"
+  skills_level_label: "level /"
+  skills:
+    - { name: "Cybersecurity & privacy", level: "solid" }
+    - { name: "Networking & homelab", level: "solid" }
+    - { name: "App development", level: "solid" }
+    - { name: "Artificial intelligence", level: "solid" }
+    - { name: "Office tools & organization", level: "proficient" }
+    - { name: "Plain-language teaching", level: "core" }
+
+testimonial:
+  label: "They trusted me"
+  quote: "“We had lost access to the photos of our daughter's wedding. Two hours later, everything was recovered, backed up twice — and we finally understood how to never stress about it again.”"
+  author: "— Diane, 58 · Québec (sample testimonial, to be replaced)"
+  # Help note shown under the testimonial. Empty it before going live.
+  placeholder_note: "💡 From your first sessions, ask each person you help for a sentence — a real testimonial is worth a thousand promises."
+
+pricing:
+  label: "Transparent pricing"
+  title: "Simple, announced, no surprises"
+  intro: "The cost is always agreed *before* we start. Sample amounts, to be adjusted to your reality."
+  plans:
+    - { name: "Quick help", range: "≈ 30–60 min · from $30", text: "One question, one setting, one explanation. Ideal to unblock a specific situation.", featured: false, badge: "" }
+    - { name: "Tech-savvy relative", range: "monthly follow-up · from $40/month", text: "A regular presence for the whole family: checkups, questions, small emergencies.", featured: true, badge: "MOST POPULAR" }
+    - { name: "Peaceful home", range: "project · by quote", text: "Complete backups, network review, setting up tools — a well-scoped project.", featured: false, badge: "" }
+  note_icon: "☕"
+  note: "The first conversation (15 min, to understand your need) is always free and without commitment."
+
+guarantees:
+  label: "Your guarantees"
+  title: "What you can count on"
+  items:
+    - { icon: "🔒", title: "Confidentiality first", text: "Your situations stay between us. Nothing is shared, nothing is exploited — it's the foundation of my work." }
+    - { icon: "🧾", title: "No financial surprises", text: "The cost is clearly announced before we start. No hidden fees, no obligation to continue." }
+    - { icon: "🕰️", title: "Unlimited patience", text: "Every question is explained as many times as needed. Really. The pace is always yours." }
+
+faq:
+  label: "Frequently asked questions"
+  items:
+    - { q: "Do I need to be “good with computers” to talk to you?", a: "Absolutely not. Most of the people I help start precisely because they feel overwhelmed. I always adapt my language to yours — no question is silly here." }
+    - { q: "Will my information remain confidential?", a: "Yes, without exception. Your questions, your devices and your situations stay strictly between us. Confidentiality is not an option, it's the foundation." }
+    - { q: "Do you use AI with my information?", a: "I use AI tools behind the scenes to prepare clear explanations and tailored guides — which means more affordable rates for you. Your personal data is never used without your explicit consent." }
+    - { q: "How does it work in practice?", a: "By phone, video or in person within my area, depending on your comfort. The simplest format for you is the right format." }
+    - { q: "What if my problem is beyond your skills?", a: "I'll tell you frankly — and point you to the right person or service. You will never pay for work I can't do properly." }
+
+contact:
+  email: ""                 # leave empty to use the email from the French file (_data/site.yml)
+  form_action: ""           # leave empty to use the form service of the French file
+  label: "// secure channel — open"
+  title: "A question that's been nagging you for weeks?"
+  text: "Write to me in a few words — even badly worded. I'll reply quickly to see if and how I can help."
+  infos:
+    - { icon: "⏱", text: "reply within **48 h**" }
+    - { icon: "🌙", text: "available: **evenings / weekends**" }
+    - { icon: "📍", text: "**Québec City area + remote**" }
+    - { icon: "🔒", text: "**confidential**" }
+  form:
+    name_label: "Your first name"
+    email_label: "Your email"
+    message_label: "What's on your mind (your own words are enough)"
+    message_placeholder: "E.g.: “My photos are scattered everywhere and I'm afraid of losing them…”"
+    submit: "Send with confidence →"
+    mail_subject: "Request from the website"
+    sent: "Thank you! Your message has been sent."
+
+footer:
+  text: "trusted technology advice — families & individuals"
+  tagline: "protect · explain · reassure"

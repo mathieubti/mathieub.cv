@@ -1,6 +1,6 @@
 # BDreadme — ajouter un épisode de « Les aventures du Bouclier »
 
-Un épisode = un fichier dans `_episodes/` + une image. Le site fait le reste : page de l'épisode, accueil, archive, flux RSS, quiz, fiche à imprimer.
+Un épisode = un fichier dans `_episodes/` (français) + un fichier dans `_episodes_en/` (anglais) + les images. Tout le site est bilingue (`/` et `/en/`) ; la BD est sur `/bd/` (français) et `/en/bd/` (anglais), avec un lien « English version » / « Version française » sur chaque épisode. Le site fait le reste : page de l'épisode, accueil, archive, flux RSS, quiz, fiche à imprimer.
 
 ## Avant de commencer
 - Les épisodes 1 et 2 sont déjà en place : le prochain est le **numéro 3**.
@@ -39,6 +39,17 @@ Un épisode = un fichier dans `_episodes/` + une image. Le site fait le reste : 
    git push
    ```
 
+
+## Version anglaise (chaque épisode)
+Chaque épisode existe en deux versions reliées par le champ `ref` (exemple : `ep3` dans les deux fichiers).
+1. **Traduisez** le fichier français : copiez `docs/episode-modele-en.md` vers `_episodes_en/03-subject.md`, mettez le **même `ref`** et `lang: en`, et traduisez tous les textes. Gardez les mêmes `number`, `date` et `answer` (bonne réponse du quiz).
+2. **Ressources** : utilisez les pages officielles **en anglais** (Canada.ca/en, cyber.gc.ca/en, antifraudcentre-centreantifraude.ca, pages `...-eng.htm`). Ouvrez chaque lien et vérifiez qu'il correspond ; ne devinez jamais une adresse. Si seule une page française existe, indiquez « (in French) » dans le titre.
+3. **Planche anglaise** : générez la planche avec le texte en anglais (ou faites traduire l'image), puis déposez les 3 fichiers dans `assets/uploads/bd/en/` : `episode-03-subject.webp`, `episode-03-subject-thumb.webp`, `episode-03-subject-share.jpg`.
+4. **Éditeur en ligne** : « BD : épisodes en anglais » pour la version anglaise, « BD : textes en anglais » pour les textes de la page d'accueil anglaise. Le champ « Identifiant FR/EN » doit être identique dans les deux versions.
+5. Réglez la date de publication de la même façon que pour le français. La version anglaise a son propre flux RSS : `/en/bd/feed.xml`.
+6. En anglais, la mascotte s'appelle « Shield » et la marque « DIGITAL SHIELD » (« Bouclier » et « BOUCLIER NUMÉRIQUE » en français). Devise anglaise : « Inform • Prevent • Protect ». Phrase-clé : « We stop. We check. We talk. »
+7. Si une version manque, le lien de changement de langue n'apparaît pas sur cet épisode : publiez toujours les deux.
+
 ## Étape 4 — Choisir la date de publication
 - **Publier tout de suite** : mettez la date d'aujourd'hui (ou passée).
 - **Programmer** : mettez une date future (par exemple jeudi prochain). L'épisode reste caché jusqu'à cette date. Il apparaît à la première reconstruction du site **après** cette date. Pour que ce soit automatique : GitHub le fait chaque jour (déjà configuré dans `.github/workflows/pages.yml`) ; sur GitLab, créez une fois un pipeline planifié (voir « GitLab » plus bas).
@@ -56,7 +67,8 @@ Un épisode = un fichier dans `_episodes/` + une image. Le site fait le reste : 
 | `title`, `subtitle` | titre et sous-titre de la planche |
 | `date` | date de publication `AAAA-MM-JJ` |
 | `category`, `audience`, `level` | ex. « Fraudes par téléphone », « 6 à 80 ans et plus », « Débutant » |
-| `image`, `thumb`, `image_share` | chemins `/assets/uploads/bd/…` |
+| `ref`, `lang` | `ref` : identifiant commun FR/EN (ex. `ep3`) ; `lang` : `fr` ou `en` |
+| `image`, `thumb`, `image_share` | chemins `/assets/uploads/bd/…` (anglais : `/assets/uploads/bd/en/…`) |
 | `image_alt` | description détaillée de la planche, pour les personnes qui ne la voient pas |
 | `summary`, `objective`, `learn` | résumé (2 phrases), objectif, 2 à 4 apprentissages |
 | `motto` | phrase-clé de l'épisode |
@@ -80,6 +92,8 @@ Les numéros peuvent avoir des trous. L'ordre d'affichage suit `number`.
 - [ ] Le quiz : `answer` pointe sur la bonne option et l'explication est correcte.
 - [ ] Le ton reste rassurant : pas de culpabilisation, pas d'alarmisme.
 - [ ] Les exemples de messages sont fictifs.
+- [ ] Les deux versions (FR et EN) ont le même `ref`, la même date, les mêmes réponses de quiz.
+- [ ] Les liens anglais ont été ouverts un à un.
 
 ## Déploiement : GitLab Pages ou GitHub Pages
 Le site est prêt pour les deux. Les fichiers `.gitlab-ci.yml` et `.github/workflows/pages.yml` s'occupent de tout ; les adresses et le dépôt se règlent automatiquement (`scripts/ci_config.rb`).

@@ -21,6 +21,8 @@ Livre :
 
 Règles : vérifie les conseils et les coordonnées auprès de sources primaires et officielles à jour (Centre antifraude du Canada, Centre canadien pour la cybersécurité, Gouvernement du Québec, GRC, Sûreté du Québec). N'invente jamais de statistiques, de numéros, de liens ni de citations. Si une information ne peut pas être confirmée, signale-le et ne la mets pas dans la fiche mémo. Ton rassurant, jamais culpabilisant ni alarmiste. Ne publie rien et n'envoie aucun message à des tiers.
 
+Fournis ensuite la **version anglaise complète** (mêmes champs, texte de la planche inclus, ressources officielles en anglais vérifiées, même `ref`) dans un second fichier `_episodes_en/NN-subject.md`.
+
 Termine en fournissant le fichier complet `_episodes/NN-sujet.md` avec le même format que `episode-modele.md` (je te le joins).
 
 ---

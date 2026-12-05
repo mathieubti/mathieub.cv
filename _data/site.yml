@@ -1,223 +1,169 @@
 # Tout le texte du site est ici. Il se modifie aussi dans l'éditeur en ligne (/admin/).
 # Une section dont la liste est vide, ou dont le titre est vide, n'est pas affichée.
 
-theme: jour
-name: TECHNO COMPLICE
-tagline: conseil de confiance
-logo_emoji: 🛡️
-title: Techno Complice — Conseil technologique de confiance pour familles
-description: 'Conseiller technologique de confiance pour familles et particuliers : cybersécurité, sauvegardes, réseau, appareils. Sans jargon, sans pression, premier échange offert.'
-og_title: Techno Complice — La technologie sous protection, expliquée avec chaleur
-og_image: ''
+# Apparence. Les visiteurs peuvent passer d'un thème à l'autre avec le bouton ☾ / ☀ de l'en-tête.
+# Thèmes possibles : jour (clair), nuit, minuit, foret, aubergine, ardoise, terminal (sombres).
+# Se change aussi dans l'éditeur : Mon site > Contenu du site > Apparence.
+theme: jour            # thème clair
+theme_dark: nuit       # thème sombre
+theme_mode: auto       # thème au premier affichage : auto (selon l'appareil), clair ou sombre
+
+name: "TECHNO COMPLICE"
+tagline: "conseil de confiance"
+logo_emoji: "🛡️"
+title: "Techno Complice — Conseil technologique de confiance pour familles"
+description: "Conseiller technologique de confiance pour familles et particuliers : cybersécurité, sauvegardes, réseau, appareils. Sans jargon, sans pression, premier échange offert."
+og_title: "Techno Complice — La technologie sous protection, expliquée avec chaleur"
+og_image: ""        # chemin d'une image 1200×630, ex. /assets/uploads/apercu.png
+
 trust_bar:
-  - 🔒 connexion chiffrée
-  - ✓ sans jargon
-  - ✓ sans vente cachée
-  - ✓ 1ᵉʳ échange gratuit
+  - "🔒 connexion chiffrée"
+  - "✓ sans jargon"
+  - "✓ sans vente cachée"
+  - "✓ 1ᵉʳ échange gratuit"
+
 menu:
-  domains: Domaines
-  method: Méthode
-  bd: La BD
-  about: À propos
-  pricing: Tarifs
-  faq: FAQ
-  contact: $ contacter
+  domains: "Domaines"
+  method: "Méthode"
+  bd: "La BD"
+  about: "À propos"
+  pricing: "Tarifs"
+  faq: "FAQ"
+  contact: "$ contacter"
+
 hero:
-  status: disponible — soirées & fins de semaine
-  h1_start: La technologie
-  h1_green: sous protection
-  h1_middle: ', expliquée avec'
-  h1_orange: chaleur.
-  text: 'Un conseiller de confiance pour vous et votre famille : sécurité numérique, appareils, réseau, sauvegardes. Dans un langage simple, sans jugement et sans pression — la sérénité en plus, la peur en moins.'
-  button_primary: Décrire mon besoin →
-  button_secondary: Explorer les domaines
+  status: "disponible — soirées & fins de semaine"
+  h1_start: "La technologie"
+  h1_green: "sous protection"
+  h1_middle: ", expliquée avec"
+  h1_orange: "chaleur."
+  text: "Un conseiller de confiance pour vous et votre famille : sécurité numérique, appareils, réseau, sauvegardes. Dans un langage simple, sans jugement et sans pression — la sérénité en plus, la peur en moins."
+  button_primary: "Décrire mon besoin →"
+  button_secondary: "Explorer les domaines"
   pills:
-    - icon: 🔒
-      text: confidentiel par défaut
-      tone: green
-    - icon: ✓
-      text: 0 % jargon
-      tone: green
-    - icon: ☕
-      text: à votre rythme
-      tone: orange
-    - icon: 📍
-      text: région de Québec + à distance
-      tone: orange
+    - { icon: "🔒", text: "confidentiel par défaut", tone: green }
+    - { icon: "✓", text: "0 % jargon", tone: green }
+    - { icon: "☕", text: "à votre rythme", tone: orange }
+    - { icon: "📍", text: "région de Québec + à distance", tone: orange }
+
 console:
-  title: session sécurisée 🔒
-  footer: 🛡️ vos questions restent confidentielles — toujours
+  title: "session sécurisée 🔒"
+  footer: "🛡️ vos questions restent confidentielles — toujours"
   scenes:
-    - question: « Est-ce que mes photos sont en sécurité ? »
+    - question: "« Est-ce que mes photos sont en sécurité ? »"
       answers:
-        - kind: ok
-          text: 'analyse : 3 214 photos sans copie de secours'
-        - kind: ok
-          text: sauvegarde automatique activée
-    - question: « Ce courriel est-il une arnaque ? »
+        - { kind: ok, text: "analyse : 3 214 photos sans copie de secours" }
+        - { kind: ok, text: "sauvegarde automatique activée" }
+    - question: "« Ce courriel est-il une arnaque ? »"
       answers:
-        - kind: warn
-          text: 4 signaux de fraude détectés — ne cliquez pas
-        - kind: ok
-          text: "explication : regardez l'adresse d'expédition…"
-    - question: « Notre Wi-Fi est-il bien protégé ? »
+        - { kind: warn, text: "4 signaux de fraude détectés — ne cliquez pas" }
+        - { kind: ok, text: "explication : regardez l'adresse d'expédition…" }
+    - question: "« Notre Wi-Fi est-il bien protégé ? »"
       answers:
-        - kind: ok
-          text: verrou renforcé, visiteurs isolés, c'est réglé
-        - kind: ok
-          text: et on vous explique comment ça marche
+        - { kind: ok, text: "verrou renforcé, visiteurs isolés, c'est réglé" }
+        - { kind: ok, text: "et on vous explique comment ça marche" }
+
 domains:
-  label: Domaines d'intervention
-  title: Là où je protège et j'accompagne
+  label: "Domaines d'intervention"
+  title: "Là où je protège et j'accompagne"
   intro: "Généraliste de confiance plutôt qu'expert d'un seul produit : des bases solides dans plusieurs sphères pour reconnaître votre problème et vous orienter correctement."
   items:
-    - icon: 🔒
-      code: SEC-01
-      title: Cybersécurité & vie privée
-      text: Reconnaître les fraudes, sécuriser vos accès et mots de passe, protéger votre vie privée — simplement expliqué.
-    - icon: 💾
-      code: BAK-02
-      title: Sauvegardes & homelab
-      text: "Photos et documents familiaux jamais perdus : copies automatiques, stockage centralisé, tranquillité d'esprit."
-    - icon: 📡
-      code: NET-03
-      title: Réseau & Wi-Fi maison
-      text: Connexion rapide et stable dans toute la maison, réseau verrouillé, invités isolés du réseau familial.
-    - icon: 📱
-      code: APP-04
-      title: Applications & appareils
-      text: 'Téléphone, tablette, ordinateur : configuration propre, mise à jour sans stress, utilisation en confiance.'
-    - icon: 🗂️
-      code: BUR-05
-      title: Bureautique & organisation
-      text: "Documents, tableurs, courriels et archives numériques : des fichiers rangés qu'on retrouve toujours."
-    - icon: 🧠
-      code: IA--06
-      title: IA au quotidien
-      text: Comprendre ce que l'intelligence artificielle peut — et ne doit pas — faire dans votre vie de famille.
+    - { icon: "🔒", code: "SEC-01", title: "Cybersécurité & vie privée", text: "Reconnaître les fraudes, sécuriser vos accès et mots de passe, protéger votre vie privée — simplement expliqué." }
+    - { icon: "💾", code: "BAK-02", title: "Sauvegardes & homelab", text: "Photos et documents familiaux jamais perdus : copies automatiques, stockage centralisé, tranquillité d'esprit." }
+    - { icon: "📡", code: "NET-03", title: "Réseau & Wi-Fi maison", text: "Connexion rapide et stable dans toute la maison, réseau verrouillé, invités isolés du réseau familial." }
+    - { icon: "📱", code: "APP-04", title: "Applications & appareils", text: "Téléphone, tablette, ordinateur : configuration propre, mise à jour sans stress, utilisation en confiance." }
+    - { icon: "🗂️", code: "BUR-05", title: "Bureautique & organisation", text: "Documents, tableurs, courriels et archives numériques : des fichiers rangés qu'on retrouve toujours." }
+    - { icon: "🧠", code: "IA--06", title: "IA au quotidien", text: "Comprendre ce que l'intelligence artificielle peut — et ne doit pas — faire dans votre vie de famille." }
+
 method:
-  label: Méthode
-  title: Trois étapes, aucune pression
-  intro: Du premier contact jusqu'à votre autonomie — mon but n'est pas de créer une dépendance.
+  label: "Méthode"
+  title: "Trois étapes, aucune pression"
+  intro: "Du premier contact jusqu'à votre autonomie — mon but n'est pas de créer une dépendance."
   steps:
-    - code: ÉTAPE-01
-      title: On discute de votre besoin
-      text: Décrivez le problème avec vos mots. Aucun terme technique requis — je traduis.
-    - code: ÉTAPE-02
-      title: On choisit la bonne aide
-      text: 'Conseil, accompagnement ou explication : la formule la plus utile, au meilleur coût, annoncée avant de commencer.'
-    - code: ÉTAPE-03
-      title: Vous devenez autonome
-      text: Vous repartez en comprenant, capable de le refaire vous-même — et de le prévenir.
+    - { code: "ÉTAPE-01", title: "On discute de votre besoin", text: "Décrivez le problème avec vos mots. Aucun terme technique requis — je traduis." }
+    - { code: "ÉTAPE-02", title: "On choisit la bonne aide", text: "Conseil, accompagnement ou explication : la formule la plus utile, au meilleur coût, annoncée avant de commencer." }
+    - { code: "ÉTAPE-03", title: "Vous devenez autonome", text: "Vous repartez en comprenant, capable de le refaire vous-même — et de le prévenir." }
+
 about:
-  label: À propos
-  title: Un complice, pas un vendeur
-  photo: ''
-  photo_alt: Portrait
-  photo_placeholder: |-
-    📷 EMPLACEMENT PHOTO
-    votre portrait (4:5)
-    – à remplacer –
-  person_name: Votre Prénom Nom
-  person_role: conseiller techno de confiance
-  bio: |-
+  label: "À propos"
+  title: "Un complice, pas un vendeur"
+  photo: ""                       # ex. /assets/uploads/portrait.jpg (format 4:5)
+  photo_alt: "Portrait"
+  photo_placeholder: "📷 EMPLACEMENT PHOTO\nvotre portrait (4:5)\n– à remplacer –"
+  person_name: "Votre Prénom Nom"
+  person_role: "conseiller techno de confiance"
+  bio: |
     Passionné de technologie sous toutes ses formes — du développement d'applications à la sécurité en passant par les réseaux —, je ne me prétends pas expert d'un seul produit. Je connais **suffisamment chaque univers** pour reconnaître votre problème, éviter les fausses pistes et vous orienter correctement.
 
     Ce qui m'anime : apprendre en continu et mettre ces connaissances au service des familles et des personnes que la technologie intimide. Vous aurez toujours une réponse franche — quand c'est simple, quand c'est complexe, et quand c'est carrément inutile.
-  area_icon: 📍
-  area_label: 'Zone desservie :'
-  area_text: région de Québec et environs (à préciser), ainsi qu'à distance partout où il y a une connexion — téléphone ou visio, selon votre confort.
-  skills_title: Sphères de compétence
-  skills_level_label: niveau /
+  area_icon: "📍"
+  area_label: "Zone desservie :"
+  area_text: "région de Québec et environs (à préciser), ainsi qu'à distance partout où il y a une connexion — téléphone ou visio, selon votre confort."
+  skills_title: "Sphères de compétence"
+  skills_level_label: "niveau /"
   skills:
-    - name: Cybersécurité & vie privée
-      level: solide
-    - name: Réseautique & homelab
-      level: solide
-    - name: Développement d'applications
-      level: solide
-    - name: Intelligence artificielle
-      level: solide
-    - name: Bureautique & organisation
-      level: confirmé
-    - name: Vulgarisation & pédagogie
-      level: central
+    - { name: "Cybersécurité & vie privée", level: "solide" }
+    - { name: "Réseautique & homelab", level: "solide" }
+    - { name: "Développement d'applications", level: "solide" }
+    - { name: "Intelligence artificielle", level: "solide" }
+    - { name: "Bureautique & organisation", level: "confirmé" }
+    - { name: "Vulgarisation & pédagogie", level: "central" }
+
 testimonial:
-  label: Ils m'ont fait confiance
-  quote: « On avait perdu l'accès aux photos du mariage de notre fille. Deux heures plus tard, tout était récupéré, sauvegardé en double — et on avait enfin compris comment ne plus jamais stresser avec ça. »
-  author: — Diane, 58 ans · Québec (témoignage d'exemple, à remplacer)
-  placeholder_note: 💡 Dès vos premières interventions, demandez une phrase à chaque personne aidée — un vrai témoignage vaut mille promesses.
+  label: "Ils m'ont fait confiance"
+  quote: "« On avait perdu l'accès aux photos du mariage de notre fille. Deux heures plus tard, tout était récupéré, sauvegardé en double — et on avait enfin compris comment ne plus jamais stresser avec ça. »"
+  author: "— Diane, 58 ans · Québec (témoignage d'exemple, à remplacer)"
+  # Note d'aide affichée sous le témoignage. Videz-la avant la mise en ligne.
+  placeholder_note: "💡 Dès vos premières interventions, demandez une phrase à chaque personne aidée — un vrai témoignage vaut mille promesses."
+
 pricing:
-  label: Tarifs transparents
-  title: Simple, annoncé, sans surprise
-  intro: Le coût est toujours convenu *avant* de commencer. Montants d'exemple à ajuster selon votre réalité.
+  label: "Tarifs transparents"
+  title: "Simple, annoncé, sans surprise"
+  intro: "Le coût est toujours convenu *avant* de commencer. Montants d'exemple à ajuster selon votre réalité."
   plans:
-    - name: Coup de pouce
-      range: ≈ 30–60 min · dès 30 $
-      text: Une question, un réglage, une explication. Idéal pour débloquer une situation précise.
-      featured: false
-      badge: ''
-    - name: Bon parent techno
-      range: suivi mensuel · dès 40 $/mois
-      text: 'Une présence régulière pour toute la famille : vérifications, questions, petites urgences.'
-      featured: true
-      badge: LE PLUS CHOISI
-    - name: Maison sereine
-      range: projet · sur devis
-      text: Sauvegardes complètes, réseau à revoir, mise en place d'outils — un projet bien cadré.
-      featured: false
-      badge: ''
-  note_icon: ☕
-  note: Le premier échange (15 min, pour cerner votre besoin) est toujours gratuit et sans engagement.
+    - { name: "Coup de pouce", range: "≈ 30–60 min · dès 30 $", text: "Une question, un réglage, une explication. Idéal pour débloquer une situation précise.", featured: false, badge: "" }
+    - { name: "Bon parent techno", range: "suivi mensuel · dès 40 $/mois", text: "Une présence régulière pour toute la famille : vérifications, questions, petites urgences.", featured: true, badge: "LE PLUS CHOISI" }
+    - { name: "Maison sereine", range: "projet · sur devis", text: "Sauvegardes complètes, réseau à revoir, mise en place d'outils — un projet bien cadré.", featured: false, badge: "" }
+  note_icon: "☕"
+  note: "Le premier échange (15 min, pour cerner votre besoin) est toujours gratuit et sans engagement."
+
 guarantees:
-  label: Vos garanties
-  title: Ce sur quoi vous pouvez compter
+  label: "Vos garanties"
+  title: "Ce sur quoi vous pouvez compter"
   items:
-    - icon: 🔒
-      title: Confidentialité d'abord
-      text: Vos situations restent entre nous. Rien n'est partagé, rien n'est exploité — c'est la base de mon métier.
-    - icon: 🧾
-      title: Zéro surprise financière
-      text: Le coût est annoncé clairement avant de commencer. Pas de forfait caché, pas d'obligation de poursuivre.
-    - icon: 🕰️
-      title: Patience illimitée
-      text: Chaque question est expliquée autant de fois que nécessaire. Vraiment. Le rythme est toujours le vôtre.
+    - { icon: "🔒", title: "Confidentialité d'abord", text: "Vos situations restent entre nous. Rien n'est partagé, rien n'est exploité — c'est la base de mon métier." }
+    - { icon: "🧾", title: "Zéro surprise financière", text: "Le coût est annoncé clairement avant de commencer. Pas de forfait caché, pas d'obligation de poursuivre." }
+    - { icon: "🕰️", title: "Patience illimitée", text: "Chaque question est expliquée autant de fois que nécessaire. Vraiment. Le rythme est toujours le vôtre." }
+
 faq:
-  label: Questions fréquentes
+  label: "Questions fréquentes"
   items:
-    - q: Faut-il être « bon en informatique » pour me parler ?
-      a: Absolument pas. La plupart des personnes que j'aide débutent justement parce qu'elles se sentent dépassées. J'adapte toujours mon langage au vôtre — aucune question n'est idiote ici.
-    - q: Mes informations resteront-elles confidentielles ?
-      a: Oui, sans exception. Vos questions, vos appareils et vos situations restent strictement entre nous. La confidentialité n'est pas une option, c'est la fondation.
-    - q: Utilisez-vous l'IA avec mes informations ?
-      a: J'utilise des outils d'IA en coulisses pour préparer des explications claires et des guides adaptés — des tarifs plus abordables pour vous. Jamais vos données personnelles utilisées sans votre accord explicite.
-    - q: Concrètement, ça se passe comment ?
-      a: Téléphone, visio ou en personne dans ma zone, selon votre confort. Le format le plus simple pour vous est le bon format.
-    - q: Et si mon problème dépasse vos compétences ?
-      a: Je vous le dirai franchement — et je vous orienterai vers la bonne personne ou le bon service. Vous ne paierez jamais pour un travail que je ne peux pas faire correctement.
+    - { q: "Faut-il être « bon en informatique » pour me parler ?", a: "Absolument pas. La plupart des personnes que j'aide débutent justement parce qu'elles se sentent dépassées. J'adapte toujours mon langage au vôtre — aucune question n'est idiote ici." }
+    - { q: "Mes informations resteront-elles confidentielles ?", a: "Oui, sans exception. Vos questions, vos appareils et vos situations restent strictement entre nous. La confidentialité n'est pas une option, c'est la fondation." }
+    - { q: "Utilisez-vous l'IA avec mes informations ?", a: "J'utilise des outils d'IA en coulisses pour préparer des explications claires et des guides adaptés — des tarifs plus abordables pour vous. Jamais vos données personnelles utilisées sans votre accord explicite." }
+    - { q: "Concrètement, ça se passe comment ?", a: "Téléphone, visio ou en personne dans ma zone, selon votre confort. Le format le plus simple pour vous est le bon format." }
+    - { q: "Et si mon problème dépasse vos compétences ?", a: "Je vous le dirai franchement — et je vous orienterai vers la bonne personne ou le bon service. Vous ne paierez jamais pour un travail que je ne peux pas faire correctement." }
+
 contact:
-  email: ''
-  form_action: ''
-  label: // canal sécurisé — ouvert
-  title: Une question qui traîne depuis des semaines ?
-  text: Écrivez-moi en quelques mots — même mal formulés. Je vous répondrai rapidement pour voir si et comment je peux vous aider.
+  email: ""                 # ex. bonjour@votre-domaine.ca (laisser vide masque le courriel et le formulaire par courriel)
+  form_action: ""           # adresse d'un service de formulaire (Formspree, Netlify Forms…). Si vide, le formulaire ouvre le courriel de la personne.
+  label: "// canal sécurisé — ouvert"
+  title: "Une question qui traîne depuis des semaines ?"
+  text: "Écrivez-moi en quelques mots — même mal formulés. Je vous répondrai rapidement pour voir si et comment je peux vous aider."
   infos:
-    - icon: ⏱
-      text: réponse sous **48 h**
-    - icon: 🌙
-      text: 'disponible : **soirées / week-ends**'
-    - icon: 📍
-      text: '**région de Québec + à distance**'
-    - icon: 🔒
-      text: '**confidentiel**'
+    - { icon: "⏱", text: "réponse sous **48 h**" }
+    - { icon: "🌙", text: "disponible : **soirées / week-ends**" }
+    - { icon: "📍", text: "**région de Québec + à distance**" }
+    - { icon: "🔒", text: "**confidentiel**" }
   form:
-    name_label: Votre prénom
-    email_label: Votre courriel
-    message_label: Ce qui vous préoccupe (vos mots suffisent)
-    message_placeholder: 'Ex. : « Mes photos sont disséminées partout et je crains de les perdre… »'
-    submit: Envoyer en toute confiance →
-    mail_subject: Demande via le site
-    sent: Merci ! Votre message a bien été envoyé.
+    name_label: "Votre prénom"
+    email_label: "Votre courriel"
+    message_label: "Ce qui vous préoccupe (vos mots suffisent)"
+    message_placeholder: "Ex. : « Mes photos sont disséminées partout et je crains de les perdre… »"
+    submit: "Envoyer en toute confiance →"
+    mail_subject: "Demande via le site"
+    sent: "Merci ! Votre message a bien été envoyé."
+
 footer:
-  text: conseil technologique de confiance — familles & particuliers
-  tagline: protéger · expliquer · rassurer
+  text: "conseil technologique de confiance — familles & particuliers"
+  tagline: "protéger · expliquer · rassurer"

@@ -1,15 +1,22 @@
-{%- assign s = site.data.site -%}
+{%- assign s_fr = site.data.site -%}
+{%- assign is_en = false -%}{%- if page.lang == "en" %}{% assign is_en = true %}{% endif -%}
+{%- if is_en %}{% assign s = site.data.site_en %}{% assign home = "/en/" | relative_url %}{% assign bd_url = "/en/bd/" | relative_url %}{% assign tl = site.data.bd_i18n.en %}{% else %}{% assign s = s_fr %}{% assign home = "/" | relative_url %}{% assign bd_url = "/bd/" | relative_url %}{% assign tl = site.data.bd_i18n.fr %}{% endif -%}
 {%- assign c = s.contact -%}
+{%- assign c_email = c.email | default: "" -%}{%- if c_email == "" %}{% assign c_email = s_fr.contact.email | default: "" %}{% endif -%}
+{%- assign c_action = c.form_action | default: "" -%}{%- if c_action == "" %}{% assign c_action = s_fr.contact.form_action | default: "" %}{% endif -%}
 {%- assign has_contact = false -%}
-{%- if c.email and c.email != "" %}{% assign has_contact = true %}{% endif -%}
-{%- if c.form_action and c.form_action != "" %}{% assign has_contact = true %}{% endif -%}
-{%- assign home = "/" | relative_url -%}
-{%- assign theme = s.theme | default: "jour" -%}
-{%- unless theme == "jour" or theme == "nuit" or theme == "minuit" or theme == "foret" or theme == "aubergine" or theme == "ardoise" or theme == "terminal" %}{% assign theme = "jour" %}{% endunless -%}
+{%- if c_email != "" or c_action != "" %}{% assign has_contact = true %}{% endif -%}
+{%- assign themes_ok = "jour,nuit,minuit,foret,aubergine,ardoise,terminal" | split: "," -%}
+{%- assign theme = s_fr.theme | default: "jour" -%}{%- unless themes_ok contains theme %}{% assign theme = "jour" %}{% endunless -%}
+{%- assign theme_dark = s_fr.theme_dark | default: "nuit" -%}{%- unless themes_ok contains theme_dark %}{% assign theme_dark = "nuit" %}{% endunless -%}
+{%- assign theme_mode = s_fr.theme_mode | default: "auto" -%}
+{%- assign has_switch = true -%}{%- if theme == theme_dark %}{% assign has_switch = false %}{% endif -%}
 {%- assign page_title = page.title | default: s.title -%}
-{%- assign og_img = s.og_image -%}
+{%- assign alt_url = page.alt_url -%}
+{%- if page.ref %}{% if is_en %}{% assign _alts = site.episodes %}{% else %}{% assign _alts = site.episodes_en %}{% endif %}{% for o in _alts %}{% if o.ref == page.ref %}{% assign alt_url = o.url %}{% endif %}{% endfor %}{% endif -%}
+{%- assign og_img = s.og_image | default: "" -%}{%- if og_img == "" %}{% assign og_img = s_fr.og_image %}{% endif -%}
 <!doctype html>
-<html lang="fr-CA" class="no-js">
+<html lang="{% if page.lang == 'en' %}en-CA{% else %}fr-CA{% endif %}" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,24 +30,38 @@
   {%- elsif og_img != "" and og_img %}
   <meta property="og:image" content="{{ og_img | absolute_url }}">
   {%- endif %}
+  {%- if alt_url %}<link rel="alternate" hreflang="{% if is_en %}fr{% else %}en{% endif %}" href="{{ alt_url | absolute_url }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {%- if site.episodes.size > 0 %}
-  <link rel="alternate" type="application/rss+xml" title="{{ site.data.bd.series | escape }}" href="{{ '/bd/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{% if is_en %}{{ site.data.bd_en.series | escape }}{% else %}{{ site.data.bd.series | escape }}{% endif %}" href="{% if is_en %}{{ '/en/bd/feed.xml' | relative_url }}{% else %}{{ '/bd/feed.xml' | relative_url }}{% endif %}">
   {%- endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script>document.documentElement.className = 'js';</script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   {%- if site.episodes.size > 0 %}<link rel="stylesheet" href="{{ '/assets/css/bd.css' | relative_url }}">{% endif %}
 </head>
-<body class="theme-{{ theme }}{% if page.layout == 'episode' %} is-episode{% endif %}">
-  <a class="skip" href="#main">Aller au contenu</a>
+<body class="theme-{{ theme }}{% if page.layout == 'episode' %} is-episode{% endif %}" data-light="{{ theme }}" data-dark="{{ theme_dark }}" data-mode="{{ theme_mode }}">
+  <script>
+    (function () {
+      var b = document.body, s = null;
+      try { s = localStorage.getItem('tc-theme'); } catch (e) {}
+      var m = b.dataset.mode, dark;
+      if (s === 'dark' || s === 'light') dark = s === 'dark';
+      else if (m === 'dark' || m === 'sombre') dark = true;
+      else if (m === 'auto') dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      else dark = false;
+      b.className = b.className.replace(/theme-\w+/, 'theme-' + (dark ? b.dataset.dark : b.dataset.light));
+      b.dataset.current = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <a class="skip" href="#main">{{ tl.skip }}</a>
 
   {%- if s.trust_bar.size > 0 %}
-  <div class="barre-conf">
+  <aside class="barre-conf" aria-label="{{ tl.trust_label }}">
     {%- for t in s.trust_bar %}
     <span>{{ t | escape }}</span>
     {%- endfor %}
-  </div>
+  </aside>
   {%- endif %}
 
   <header>
@@ -49,18 +70,22 @@
         <span class="logo-badge" aria-hidden="true">{{ s.logo_emoji }}</span>
         <span>{{ s.name | escape }}<small>{{ s.tagline | escape }}</small></span>
       </a>
-      <nav class="menu-liens" id="menu" aria-label="Menu principal">
+      <nav class="menu-liens" id="menu" aria-label="{{ tl.nav_label }}">
         {%- if s.domains.title != "" %}<a href="{{ home }}#domaines">{{ s.menu.domains | escape }}</a>{% endif %}
         {%- if s.method.title != "" %}<a href="{{ home }}#methode">{{ s.menu.method | escape }}</a>{% endif %}
-        {%- if site.episodes.size > 0 and s.menu.bd != "" %}<a href="{{ '/bd/' | relative_url }}"{% if page.url contains '/bd/' %} aria-current="page"{% endif %}>{{ s.menu.bd | escape }}</a>{% endif %}
+        {%- if site.episodes.size > 0 and s.menu.bd != "" %}<a href="{{ bd_url }}"{% if page.url contains '/bd/' %} aria-current="page"{% endif %}>{{ s.menu.bd | escape }}</a>{% endif %}
         {%- if s.about.title != "" %}<a href="{{ home }}#apropos">{{ s.menu.about | escape }}</a>{% endif %}
         {%- if s.pricing.plans.size > 0 %}<a href="{{ home }}#tarifs">{{ s.menu.pricing | escape }}</a>{% endif %}
         {%- if s.faq.items.size > 0 %}<a href="{{ home }}#faq">{{ s.menu.faq | escape }}</a>{% endif %}
         {%- assign extra = site.pages | where: "show_in_menu", true | sort: "order" %}
-        {%- for p in extra %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endfor %}
+        {%- for p in extra %}{% assign pl = p.lang | default: "fr" %}{% if is_en and pl == "en" or is_en == false and pl == "fr" %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endif %}{% endfor %}
         {%- if has_contact %}<a class="cta" href="{{ home }}#contact">{{ s.menu.contact | escape }}</a>{% endif %}
+        {%- if alt_url %}<a class="lang-sw" href="{{ alt_url | relative_url }}" lang="{% if is_en %}fr{% else %}en{% endif %}" hreflang="{% if is_en %}fr{% else %}en{% endif %}" aria-label="{% if is_en %}FR{% else %}EN{% endif %} – {{ tl.switch_label }}">{% if is_en %}FR{% else %}EN{% endif %}</a>{% endif %}
       </nav>
-      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false">☰</button>
+      {%- if has_switch %}
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" data-to-dark="{{ tl.theme_to_dark | escape }}" data-to-light="{{ tl.theme_to_light | escape }}" aria-label="{{ tl.theme_to_dark | escape }}" title="{{ tl.theme_to_dark | escape }}"><span aria-hidden="true">☾</span></button>
+      {%- endif %}
+      <button class="burger" id="burger" aria-label="{{ tl.burger }}" aria-controls="menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -68,6 +93,7 @@
 
   <footer>
     <span><b>{{ s.name | escape }}</b> · {{ s.footer.text | escape }} · © {{ site.time | date: "%Y" }}</span>
+    <nav class="foot-nav" aria-label="{{ tl.foot_nav }}">{% if is_en %}<a href="{{ '/en/legal-notice/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/en/privacy/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/en/accessibility/' | relative_url }}">{{ tl.foot_a11y }}</a>{% else %}<a href="{{ '/mentions-legales/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/confidentialite/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/accessibilite/' | relative_url }}">{{ tl.foot_a11y }}</a>{% endif %}</nav>
     <span class="st"><span class="led"></span> {{ s.footer.tagline | escape }}</span>
   </footer>
 

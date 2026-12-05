@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.data.bd_en.series | xml_escape }}</title>
+    <link>{{ "/en/bd/" | absolute_url }}</link>
+    <description>{{ site.data.bd_en.tagline | xml_escape }}</description>
+    <language>en-CA</language>
+    <atom:link href="{{ '/en/bd/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    {%- assign eps = site.episodes_en | sort: "date" | reverse %}
+    {%- for e in eps limit: 20 %}
+    <item>
+      <title>Episode {% include num.html n=e.number %} : {{ e.title | xml_escape }}</title>
+      <link>{{ e.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ e.url | absolute_url }}</guid>
+      <pubDate>{{ e.date | date_to_rfc822 }}</pubDate>
+      <description>{{ e.summary | xml_escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

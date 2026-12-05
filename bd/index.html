@@ -3,6 +3,8 @@ layout: default
 title: La BD « Les aventures du Bouclier »
 summary: "Tous les épisodes de la bande dessinée hebdomadaire Les aventures du Bouclier."
 permalink: /bd/
+lang: fr
+alt_url: /en/bd/
 ---
 {%- assign b = site.data.bd -%}
 {%- assign eps = site.episodes | sort: "number" | reverse -%}
@@ -15,7 +17,7 @@ permalink: /bd/
     <li><span class="how-i" aria-hidden="true">{{ h.icon }}</span><b>{{ h.title | escape }}</b><span>{{ h.text | escape }}</span></li>
     {%- endfor %}
   </ul>
-  {% include episode_grid.html eps=eps %}
-  <p class="bd-rss"><a class="btn btn-neutre" href="{{ '/bd/feed.xml' | relative_url }}">{{ b.rss_label | escape }}</a></p>
+  {% include episode_grid.html h=2 eps=eps %}
+  <p class="bd-rss"><a class="btn btn-neutre" href="{{ '/bd/feed.xml' | relative_url }}">{{ b.rss_label | escape }}</a> <a class="btn btn-neutre" href="{{ '/en/bd/' | relative_url }}" lang="en" hreflang="en">English version</a></p>
   <p class="bd-disc">{{ b.disclaimer | escape }}</p>
 </section>

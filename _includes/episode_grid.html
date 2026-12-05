@@ -1,10 +1,11 @@
+{%- assign _l = include.l | default: "fr" -%}{%- assign _tx = site.data.bd_i18n[_l] -%}
 <div class="grid">
   {%- for e in include.eps %}
   <article class="ep-card">
     <a class="ep-img" href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ e.thumb | default: e.image | relative_url }}" alt="" width="640" height="585" loading="lazy"></a>
     <div class="ep-body">
-      <p class="ep-meta">Épisode {% include num.html n=e.number %} · {% include date_fr.html date=e.date %}</p>
-      <h3><a href="{{ e.url | relative_url }}">{{ e.title | escape }}</a></h3>
+      <p class="ep-meta">{{ _tx.episode }} {% include num.html n=e.number %} · {% include date_l.html date=e.date l=_l %}</p>
+      <h{{ include.h | default: 3 }}><a href="{{ e.url | relative_url }}">{{ e.title | escape }}</a></h{{ include.h | default: 3 }}>
       <p>{{ e.summary | escape }}</p>
       <p class="ep-cat">{{ e.category | escape }}</p>
     </div>

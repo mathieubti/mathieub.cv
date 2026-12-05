@@ -18,8 +18,13 @@ collections:
   episodes:
     output: true
     permalink: /bd/:name/
+  episodes_en:
+    output: true
+    permalink: /en/bd/:name/
 defaults:
   - scope: { path: "", type: episodes }
+    values: { layout: episode }
+  - scope: { path: "", type: episodes_en }
     values: { layout: episode }
 future: false
 
