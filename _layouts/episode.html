@@ -24,12 +24,34 @@ layout: default
     </ul>
   </header>
 
+  <nav class="etapes" aria-label="{{ tx.steps_label }}">
+    <ol>
+      <li><a href="#ep-comic"><b>1</b> {{ tx.step_read }}</a></li>
+      <li><a href="#quiz"><b>2</b> {{ tx.step_quiz }}</a></li>
+      <li><a href="#memo-wrap"><b>3</b> {{ tx.step_memo }}</a></li>
+    </ol>
+  </nav>
+
   <figure class="comic" id="ep-comic">
     <a href="{{ page.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ tx.open_image }}">
       <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1312" height="1199">
     </a>
     <figcaption>{{ page.motto | escape }} · <a href="#transcription">{{ tx.read_text }}</a></figcaption>
   </figure>
+
+  {%- if page.audio %}
+  <section class="ep-audio" aria-labelledby="audio-t">
+    <h2 id="audio-t">🔊 {{ tx.audio_title }}</h2>
+    <audio controls preload="none" src="{{ page.audio | relative_url }}" aria-labelledby="audio-t">{{ tx.audio_fallback }} <a href="{{ page.audio | relative_url }}">{{ tx.audio_dl }}</a></audio>
+    <p class="muted">{{ tx.audio_note }} <a href="{{ page.audio | relative_url }}" download>{{ tx.audio_dl }}</a></p>
+  </section>
+  {%- endif %}
+
+  <p class="ep-outils">
+    {%- unless page.audio %}<button type="button" class="btn btn-neutre" id="listen-btn" hidden data-start="{{ tx.listen }}" data-stop="{{ tx.listen_stop }}" data-lang="{% if l == 'en' %}en-CA{% else %}fr-CA{% endif %}">🔊 <span>{{ tx.listen }}</span></button>{% endunless %}
+    <a class="btn btn-neutre" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ tx.share_body | uri_escape }}%20{{ page.url | absolute_url | uri_escape }}" id="share-link">✉ {{ tx.share }}</a>
+    {%- unless page.audio %}<span class="muted listen-note" id="listen-note" hidden>{{ tx.listen_note }}</span>{% endunless %}
+  </p>
 
   <section class="obj" id="ep-obj" aria-labelledby="objectif">
     <h2 id="objectif">{{ tx.learn }}</h2>
@@ -42,6 +64,8 @@ layout: default
 
   <section class="bsec" id="transcription" aria-labelledby="t-transcription">
     <h2 id="t-transcription">{{ tx.read_title }}</h2>
+    <details class="tr-acc" id="transcription-details">
+    <summary>{{ tx.read_show }}</summary>
     <p class="muted">{{ tx.read_intro }}</p>
     <ol class="panels">
       {%- for p in page.panels %}
@@ -52,6 +76,7 @@ layout: default
       </li>
       {%- endfor %}
     </ol>
+    </details>
   </section>
 
   <section class="bsec" id="conseils" aria-labelledby="t-conseils">
@@ -77,6 +102,8 @@ layout: default
       </ol>
     </div>
   </section>
+
+  <p class="next-step"><a class="btn-gros" href="#quiz">{{ tx.next_quiz }}</a></p>
 
   <section class="bsec" id="quiz" aria-labelledby="t-quiz">
     <h2 id="t-quiz">{{ tx.quiz }}</h2>
@@ -108,6 +135,8 @@ layout: default
     </div>
   </section>
 
+  <p class="next-step"><a class="btn-gros" href="#memo-wrap">{{ tx.next_memo }}</a></p>
+
   <section class="bsec" id="memo-wrap" aria-labelledby="t-memo">
     <h2 id="t-memo">{{ tx.memo }}</h2>
     <div class="memo" id="memo">
@@ -120,7 +149,7 @@ layout: default
       <p class="memo-motto">{{ page.motto | upcase | escape }}</p>
       <p class="memo-foot">{{ b.brand | escape }} · {{ b.motto | escape }}<br>{{ tx.verified_on }} {{ vdate }}</p>
     </div>
-    <p class="noprint"><button type="button" class="btn btn-sec" data-print="memo">{{ tx.print }}</button></p>
+    <p class="noprint"><button type="button" class="btn-gros" data-print="memo">🖨 {{ tx.print_big }}</button></p>
   </section>
 
   <section class="bsec" id="ressources" aria-labelledby="t-res">

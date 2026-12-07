@@ -1,0 +1,9 @@
+{%- assign _tl = site.data.bd_i18n[include.l] -%}
+<details class="gloss">
+  <summary>{{ _tl.gloss_title }}</summary>
+  <dl>
+    {%- for g in _tl.gloss %}
+    <dt>{{ g.t | escape }}</dt><dd>{{ g.d | escape }}</dd>
+    {%- endfor %}
+  </dl>
+</details>

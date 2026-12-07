@@ -1,0 +1,32 @@
+{%- assign _tl = site.data.bd_i18n[include.l] -%}
+{%- assign _d = site.data.doute[include.l] -%}
+<div class="bd doute" id="doute" data-start="n-{{ _d.start }}" data-back="{{ _d.back }}" data-restart="{{ _d.restart }}">
+  <p class="doute-urgence" role="note"><strong>{{ _d.urgence }}</strong></p>
+  <p class="doute-intro">{{ _d.intro }}</p>
+  {%- for n in _d.nodes %}
+  <section class="doute-n{% if n.r %} resultat{% endif %}" id="n-{{ n.id }}" aria-labelledby="h-{{ n.id }}" tabindex="-1">
+    {%- if n.q %}
+    <h2 id="h-{{ n.id }}">{{ n.q }}</h2>
+    <ul class="doute-choix">
+      {%- for c in n.choices %}<li><a class="btn-gros choix" href="#n-{{ c.to }}">{{ c.t }}</a></li>{% endfor %}
+    </ul>
+    {%- else %}
+    <h2 id="h-{{ n.id }}">{{ n.r }}</h2>
+    {%- if n.intro %}<p>{{ n.intro }}</p>{% endif %}
+    <ol class="doute-etapes">
+      {%- for s in n.steps %}<li>{{ s.t }} <span class="tag {{ s.s }}">{% if s.s == "verifie" %}{{ _tl.official }}{% else %}{{ _tl.general }}{% endif %}</span></li>{% endfor %}
+    </ol>
+    {%- if n.cafc %}<p class="doute-tel"><a class="btn-gros" href="tel:{{ _d.cafc_tel }}">📞 {{ _d.call_cafc }}</a></p>{% endif %}
+    {%- if n.next %}<p><a class="btn btn-neutre choix" href="#n-{{ n.next.to }}">{{ n.next.t }}</a></p>{% endif %}
+    {%- endif %}
+    {%- unless n.id == _d.start %}<p class="doute-nav"><a href="#n-{{ _d.start }}" class="doute-retour choix">{{ _d.restart }}</a></p>{% endunless %}
+  </section>
+  {%- endfor %}
+  <section class="doute-sources" aria-labelledby="src-t">
+    <h2 id="src-t">{{ _d.sources_title }}</h2>
+    <p class="muted">{{ _d.sources_note }}</p>
+    <ul>
+      {%- for s in _d.sources %}<li>{{ s.org }} — <a href="{{ s.u }}" rel="noopener">{{ s.t }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</div>

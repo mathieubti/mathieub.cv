@@ -17,6 +17,7 @@ alt_url: /en/bd/
     <li><span class="how-i" aria-hidden="true">{{ h.icon }}</span><b>{{ h.title | escape }}</b><span>{{ h.text | escape }}</span></li>
     {%- endfor %}
   </ul>
+  {% include glossaire.html l="fr" %}
   {% include episode_grid.html h=2 eps=eps %}
   <p class="bd-rss"><a class="btn btn-neutre" href="{{ '/bd/feed.xml' | relative_url }}">{{ b.rss_label | escape }}</a> <a class="btn btn-neutre" href="{{ '/en/bd/' | relative_url }}" lang="en" hreflang="en">English version</a></p>
   <p class="bd-disc">{{ b.disclaimer | escape }}</p>

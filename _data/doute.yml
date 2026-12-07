@@ -1,0 +1,160 @@
+# Arbre de décision « J'ai un doute » (FR et EN). Statuts : verifie = confirmé par les sources officielles listées ; general = conseil général.
+# Pour modifier : garder les identifiants (id) et les liens « to » cohérents. Les conseils viennent des épisodes de la BD.
+fr:
+  title: "J'ai un doute maintenant"
+  intro: "Répondez à une question à la fois. Vous n'avez rien à taper, et rien n'est enregistré."
+  urgence: "En danger immédiat ou crime en cours : appelez le 911."
+  start: s
+  back: "← Retour"
+  restart: "Recommencer"
+  call_cafc: "Appeler le Centre antifraude du Canada : 1-888-495-8501"
+  cafc_tel: "+18884958501"
+  sources_title: "D'où viennent ces conseils"
+  sources_note: "Les étiquettes « Source officielle » indiquent un conseil confirmé dans les pages listées ci-dessous (consultées le 4 décembre 2026 pour les épisodes de la BD). Les « Conseils généraux » n'ont pas été confirmés mot à mot. Vérifiez toujours les coordonnées sur le site officiel."
+  sources:
+    - { org: "Gouvernement du Canada", t: "Protégez-vous contre les arnaques et la fraude", u: "https://www.canada.ca/fr/services/evenements-vie/retraite/protegez-vous-arnaques-fraude.html" }
+    - { org: "Centre antifraude du Canada", t: "Signaler une fraude", u: "https://antifraudcentre-centreantifraude.ca/report-signalez-fra.htm" }
+    - { org: "Sûreté du Québec", t: "Fraude des grands-parents (fiche d'information, sans date visible)", u: "https://www.sq.gouv.qc.ca/wp-content/uploads/2016/11/2016-03-01_001_fraude-grands-parents1.pdf" }
+    - { org: "Centre canadien pour la cybersécurité", t: "Hameçonnage par message texte (ITSAP.00.103)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103" }
+    - { org: "Bureau de la concurrence du Canada", t: "Ding! Des fraudeurs se cachent dans vos messages texte", u: "https://www.canada.ca/fr/bureau-concurrence/nouvelles/2025/07/ding-des-fraudeurs-se-cachent-dans-vos-messages-texte.html" }
+  nodes:
+    - id: s
+      q: "Que se passe-t-il ?"
+      choices:
+        - { t: "On m'appelle et on me demande de l'argent ou de l'aide, très vite", to: appel }
+        - { t: "J'ai reçu un texto ou un courriel avec un lien (colis, compte bloqué…)", to: texto }
+        - { t: "J'ai déjà envoyé de l'argent, cliqué ou donné des renseignements", to: deja }
+        - { t: "Je ne suis pas sûr(e) de ce qui se passe", to: doute }
+    - id: appel
+      r: "Prenez votre temps : raccrochez"
+      intro: "Une personne de confiance comprendra que vous preniez quelques minutes pour vérifier."
+      steps:
+        - { t: "Raccrochez. Ne cédez pas à la pression.", s: verifie }
+        - { t: "Rappelez votre proche vous-même, avec un numéro que vous connaissez, jamais celui donné pendant l'appel.", s: verifie }
+        - { t: "Appelez un autre membre de la famille ou un ami pour confirmer l'histoire.", s: verifie }
+        - { t: "Posez une question personnelle à laquelle seul votre proche peut répondre.", s: verifie }
+        - { t: "Ne donnez ni argent ni renseignements personnels tant que vous n'avez pas confirmé qui vous parle.", s: general }
+      next: { t: "J'ai déjà envoyé de l'argent", to: deja }
+    - id: texto
+      r: "Ne cliquez pas, ne répondez pas"
+      intro: "Le nom et le numéro de l'expéditeur peuvent être falsifiés."
+      steps:
+        - { t: "Ne cliquez pas sur le lien, surtout si le message presse.", s: verifie }
+        - { t: "Ne rappelez pas le numéro du message.", s: verifie }
+        - { t: "Ouvrez vous-même le site ou l'application officielle de l'entreprise, sans passer par le lien.", s: verifie }
+        - { t: "Ne répondez pas, même par « STOP » ou « NON ». Supprimez le message et bloquez le numéro.", s: verifie }
+        - { t: "Transférez le texto au 7726 (SPAM) ou utilisez la fonction de signalement de votre application. En cas de question, voyez votre fournisseur de services mobiles.", s: verifie }
+        - { t: "Parlez-en à une personne de confiance si vous avez un doute.", s: general }
+      next: { t: "J'ai déjà cliqué ou donné des renseignements", to: deja }
+    - id: deja
+      q: "Qu'avez-vous fait ?"
+      choices:
+        - { t: "J'ai envoyé de l'argent", to: argent }
+        - { t: "J'ai cliqué, ou donné un mot de passe ou des renseignements", to: infos }
+    - id: argent
+      r: "Pas de panique, ça arrive à tout le monde"
+      intro: "Agissez vite, mais un pas à la fois."
+      steps:
+        - { t: "Contactez rapidement votre banque, avec ses coordonnées officielles.", s: general }
+        - { t: "Portez plainte auprès du service de police de votre municipalité (Sûreté du Québec ou service de police local).", s: verifie }
+        - { t: "Signalez la fraude au Centre antifraude du Canada : 1-888-495-8501 ou en ligne.", s: verifie }
+        - { t: "Gardez les preuves : messages, numéros de téléphone, reçus.", s: general }
+        - { t: "Parlez-en à une personne de confiance. Ce n'est pas votre faute.", s: general }
+      cafc: true
+    - id: infos
+      r: "Protégez vos comptes"
+      intro: "Ça arrive à beaucoup de monde."
+      steps:
+        - { t: "Fermez la page suspecte.", s: general }
+        - { t: "Si vous avez donné des renseignements bancaires, contactez rapidement votre banque avec ses coordonnées officielles.", s: general }
+        - { t: "Si vous avez donné un mot de passe, changez-le depuis le vrai site ou la vraie application du service.", s: general }
+        - { t: "Si vous avez perdu de l'argent ou donné des renseignements personnels, signalez-le au Centre antifraude du Canada (1-888-495-8501 ou en ligne).", s: verifie }
+        - { t: "Parlez-en à une personne de confiance.", s: general }
+      cafc: true
+    - id: doute
+      r: "Dans le doute : on arrête, on vérifie, on en parle"
+      intro: "Rien ne presse vraiment. Un vrai proche ou une vraie organisation peut attendre quelques minutes."
+      steps:
+        - { t: "Ne cliquez sur rien, n'envoyez ni argent ni renseignements.", s: general }
+        - { t: "Vérifiez avec un numéro de téléphone ou un site que vous avez trouvé vous-même.", s: verifie }
+        - { t: "Parlez-en à un proche ou à une personne de confiance.", s: verifie }
+      next: { t: "Choisir une situation plus précise", to: s }
+en:
+  title: "I have a doubt right now"
+  intro: "Answer one question at a time. You don't have to type anything, and nothing is saved."
+  urgence: "In immediate danger or a crime in progress: call 911."
+  start: s
+  back: "← Back"
+  restart: "Start over"
+  call_cafc: "Call the Canadian Anti-Fraud Centre: 1-888-495-8501"
+  cafc_tel: "+18884958501"
+  sources_title: "Where this advice comes from"
+  sources_note: "“Official source” labels mean the advice is confirmed in the pages listed below (consulted on December 4, 2026 for the comic episodes). “General advice” was not confirmed word for word. Always check contact details on the official website."
+  sources:
+    - { org: "Government of Canada", t: "Protect yourself against scams and fraud (French page)", u: "https://www.canada.ca/fr/services/evenements-vie/retraite/protegez-vous-arnaques-fraude.html" }
+    - { org: "Canadian Anti-Fraud Centre", t: "Report fraud", u: "https://antifraudcentre-centreantifraude.ca/report-signalez-fra.htm" }
+    - { org: "Sûreté du Québec", t: "Grandparent scam fact sheet (French PDF, no visible date)", u: "https://www.sq.gouv.qc.ca/wp-content/uploads/2016/11/2016-03-01_001_fraude-grands-parents1.pdf" }
+    - { org: "Canadian Centre for Cyber Security", t: "Phishing by text message (ITSAP.00.103, French page)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103" }
+    - { org: "Competition Bureau Canada", t: "Ding! Fraudsters are hiding in your text messages (French page)", u: "https://www.canada.ca/fr/bureau-concurrence/nouvelles/2025/07/ding-des-fraudeurs-se-cachent-dans-vos-messages-texte.html" }
+  nodes:
+    - id: s
+      q: "What is happening?"
+      choices:
+        - { t: "Someone is calling and asking for money or help, very fast", to: appel }
+        - { t: "I got a text or email with a link (package, blocked account…)", to: texto }
+        - { t: "I already sent money, clicked or gave information", to: deja }
+        - { t: "I'm not sure what is going on", to: doute }
+    - id: appel
+      r: "Take your time: hang up"
+      intro: "A person you can trust will understand that you take a few minutes to check."
+      steps:
+        - { t: "Hang up. Don't give in to pressure.", s: verifie }
+        - { t: "Call your relative back yourself, with a number you know, never the one given during the call.", s: verifie }
+        - { t: "Call another family member or a friend to confirm the story.", s: verifie }
+        - { t: "Ask a personal question that only your relative can answer.", s: verifie }
+        - { t: "Give no money or personal information until you have confirmed who is talking to you.", s: general }
+      next: { t: "I already sent money", to: deja }
+    - id: texto
+      r: "Don't click, don't reply"
+      intro: "The sender's name and number can be faked."
+      steps:
+        - { t: "Don't click the link, especially if the message is pushy.", s: verifie }
+        - { t: "Don't call back the number in the message.", s: verifie }
+        - { t: "Open the company's official website or app yourself, without using the link.", s: verifie }
+        - { t: "Don't reply, even with “STOP” or “NO”. Delete the message and block the number.", s: verifie }
+        - { t: "Forward the text to 7726 (SPAM) or use your messaging app's report feature. If you have questions, check with your mobile provider.", s: verifie }
+        - { t: "Talk to someone you trust if you have a doubt.", s: general }
+      next: { t: "I already clicked or gave information", to: deja }
+    - id: deja
+      q: "What did you do?"
+      choices:
+        - { t: "I sent money", to: argent }
+        - { t: "I clicked, or gave a password or information", to: infos }
+    - id: argent
+      r: "Don't panic, it can happen to anyone"
+      intro: "Act quickly, but one step at a time."
+      steps:
+        - { t: "Contact your bank quickly, using its official contact details.", s: general }
+        - { t: "File a report with your municipality's police service (Sûreté du Québec or local police).", s: verifie }
+        - { t: "Report the fraud to the Canadian Anti-Fraud Centre: 1-888-495-8501 or online.", s: verifie }
+        - { t: "Keep the evidence: messages, phone numbers, receipts.", s: general }
+        - { t: "Talk to someone you trust. It is not your fault.", s: general }
+      cafc: true
+    - id: infos
+      r: "Protect your accounts"
+      intro: "It happens to many people."
+      steps:
+        - { t: "Close the suspicious page.", s: general }
+        - { t: "If you gave banking information, contact your bank quickly using its official contact details.", s: general }
+        - { t: "If you gave a password, change it from the real website or app of the service.", s: general }
+        - { t: "If you lost money or gave personal information, report it to the Canadian Anti-Fraud Centre (1-888-495-8501 or online).", s: verifie }
+        - { t: "Talk to someone you trust.", s: general }
+      cafc: true
+    - id: doute
+      r: "When in doubt: stop, check, talk"
+      intro: "Nothing is truly urgent. A real relative or a real organization can wait a few minutes."
+      steps:
+        - { t: "Click nothing, and send no money or information.", s: general }
+        - { t: "Check with a phone number or website you found yourself.", s: verifie }
+        - { t: "Talk to a relative or someone you trust.", s: verifie }
+      next: { t: "Pick a more precise situation", to: s }

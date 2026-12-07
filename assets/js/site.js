@@ -19,6 +19,23 @@ if (themeBtn) {
   });
 }
 
+// taille du texte (4 niveaux, 1 par défaut = 18 px)
+(function () {
+  const up = document.getElementById('size-up'), down = document.getElementById('size-down'), st = document.getElementById('size-status');
+  if (!up || !down) return;
+  const root = document.documentElement;
+  const lire = () => { const n = parseInt(root.dataset.size, 10); return isNaN(n) ? 1 : Math.min(3, Math.max(0, n)); };
+  const maj = (annoncer) => {
+    const n = lire(); root.dataset.size = String(n);
+    down.disabled = n === 0; up.disabled = n === 3;
+    if (annoncer && st) st.textContent = st.dataset.now + ' ' + (n + 1) + ' / 4';
+  };
+  const poser = (n) => { root.dataset.size = String(n); try { localStorage.setItem('tc-size', String(n)); } catch (e) {} maj(true); };
+  up.addEventListener('click', () => poser(Math.min(3, lire() + 1)));
+  down.addEventListener('click', () => poser(Math.max(0, lire() - 1)));
+  maj(false);
+})();
+
 // menu mobile
 const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');
@@ -54,7 +71,7 @@ if (scenes.length) {
     scenes[i].querySelectorAll('.sc-item').forEach((it, k) =>
       setTimeout(() => it.classList.add('vis'), reduireMouvement ? 0 : 350 + k * 650));
   };
-  let scene = 0, enPause = false;
+  let scene = 0, enPause = true; // animation calme : à l'arrêt par défaut, l'utilisateur peut la lancer
   montrerScene(scene);
   if (scenes.length > 1 && !reduireMouvement) {
     setInterval(() => { if (enPause) return; scene = (scene + 1) % scenes.length; montrerScene(scene); }, 5200);
@@ -63,9 +80,9 @@ if (scenes.length) {
   const pb = document.getElementById('console-pause');
   if (pb) {
     if (reduireMouvement || scenes.length < 2) { pb.hidden = true; }
+    pb.setAttribute('aria-label', pb.dataset.play); pb.firstElementChild.textContent = '▶';
     pb.addEventListener('click', () => {
       enPause = !enPause;
-      pb.setAttribute('aria-pressed', String(enPause));
       pb.setAttribute('aria-label', enPause ? pb.dataset.play : pb.dataset.pause);
       pb.firstElementChild.textContent = enPause ? '▶' : '❚❚';
     });
@@ -141,3 +158,66 @@ document.querySelectorAll('[data-print="memo"]').forEach(btn => {
     window.print();
   });
 });
+
+// Accordéon de la version texte : s'ouvre avec le lien « Lire la BD en texte » et à l'impression
+(function () {
+  const d = document.getElementById('transcription-details');
+  if (!d) return;
+  const ouvrirSiCible = () => { if (location.hash === '#transcription') d.open = true; };
+  ouvrirSiCible();
+  window.addEventListener('hashchange', ouvrirSiCible);
+  document.querySelectorAll('a[href="#transcription"]').forEach(a => a.addEventListener('click', () => { d.open = true; }));
+  let etait = false;
+  window.addEventListener('beforeprint', () => { etait = d.open; d.open = true; });
+  window.addEventListener('afterprint', () => { d.open = etait; });
+})();
+
+// Écoute à voix haute (voix de l'appareil, sans fichier audio) — masqué si non pris en charge
+(function () {
+  const btn = document.getElementById('listen-btn');
+  if (!btn || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  const note = document.getElementById('listen-note');
+  btn.hidden = false; if (note) note.hidden = false;
+  const label = btn.querySelector('span');
+  let actif = false;
+  const arreter = () => { speechSynthesis.cancel(); actif = false; label.textContent = btn.dataset.start; };
+  const textes = () => {
+    const t = [];
+    const h1 = document.querySelector('.ep-head h1'); if (h1) t.push(h1.textContent.trim());
+    document.querySelectorAll('#transcription .panels li').forEach(li => {
+      li.querySelectorAll('h3, .scene, .dial').forEach(n => t.push(n.textContent.trim()));
+    });
+    return t.filter(Boolean);
+  };
+  btn.addEventListener('click', () => {
+    if (actif) { arreter(); return; }
+    const lang = btn.dataset.lang, pref = lang.slice(0, 2);
+    const voix = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(pref));
+    const choisie = voix.find(v => v.lang.toLowerCase() === lang.toLowerCase().replace('_', '-')) || voix[0];
+    actif = true; label.textContent = btn.dataset.stop;
+    const liste = textes();
+    liste.forEach((txt, i) => {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang; u.rate = 0.9; if (choisie) u.voice = choisie;
+      if (i === liste.length - 1) u.onend = arreter;
+      speechSynthesis.speak(u);
+    });
+  });
+  window.addEventListener('pagehide', () => speechSynthesis.cancel());
+})();
+
+// « J'ai un doute » : une question à la fois (sans JavaScript, toute la page reste lisible et les liens fonctionnent)
+(function () {
+  const racine = document.getElementById('doute');
+  if (!racine) return;
+  const noeuds = Array.from(racine.querySelectorAll('.doute-n'));
+  const depart = racine.dataset.start;
+  racine.classList.add('doute-js');
+  const afficher = (id, focus) => {
+    const cible = noeuds.find(n => n.id === id.replace('#', '')) || noeuds.find(n => '#' + n.id === depart || n.id === depart);
+    noeuds.forEach(n => { n.hidden = n !== cible; });
+    if (focus && cible) { cible.focus({ preventScroll: true }); cible.scrollIntoView({ block: 'start' }); }
+  };
+  afficher(location.hash || depart, false);
+  window.addEventListener('hashchange', () => afficher(location.hash || depart, true));
+})();

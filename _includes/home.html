@@ -13,7 +13,9 @@
   <h1>{{ s.hero.h1_start | escape }} <span class="k-sec">{{ s.hero.h1_green | escape }}</span>{{ s.hero.h1_middle | escape }} <span class="k-ch">{{ s.hero.h1_orange | escape }}</span></h1>
   <p class="dec">{{ s.hero.text | escape }}</p>
   <div class="actions">
-    {%- if has_contact %}<a href="#contact" class="btn btn-sec">{{ s.hero.button_primary | escape }}</a>{% endif %}
+    {%- assign bd_first = bd_eps | last -%}
+    {%- if bd_first %}<a href="{{ bd_first.url | relative_url }}" class="btn-gros">{{ tl.start_btn }}</a>{% endif %}
+    {%- if has_contact %}<a href="#contact" class="btn btn-neutre">{{ s.hero.button_primary | escape }}</a>{% endif %}
     {%- if s.domains.title != "" %}<a href="#domaines" class="btn btn-neutre">{{ s.hero.button_secondary | escape }}</a>{% endif %}
   </div>
   {%- if s.hero.pills.size > 0 %}
@@ -25,6 +27,8 @@
   {%- endif %}
 </div>
 
+{% include debut.html l=_l first=bd_first email=c_email %}
+
 <!-- ============ CONSOLE ============ -->
 {%- if s.console.scenes.size > 0 %}
 <div class="console-zone">
@@ -34,7 +38,7 @@
       <span class="pdot" style="background:#febc2e"></span>
       <span class="pdot" style="background:#28c840"></span>
       <span class="panneau-titre">{{ s.console.title | escape }}</span>
-      <button type="button" class="pause-btn" id="console-pause" aria-pressed="false" data-pause="{{ tl.pause | escape }}" data-play="{{ tl.play | escape }}" aria-label="{{ tl.pause | escape }}"><span aria-hidden="true">❚❚</span></button>
+      <button type="button" class="pause-btn" id="console-pause" data-pause="{{ tl.pause | escape }}" data-play="{{ tl.play | escape }}" aria-label="{{ tl.pause | escape }}"><span aria-hidden="true">❚❚</span></button>
     </div>
     <div class="panneau-corps" id="console-demo" aria-hidden="true">
       {%- for sc in s.console.scenes %}

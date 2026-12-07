@@ -96,3 +96,19 @@ Puis ouvrez http://localhost:4000.
 - Pages à compléter avant la mise en ligne (les crochets `[à compléter]`) : `mentions-legales.md`, `confidentialite.md`, `accessibilite.md` et leurs versions dans `en/`. Ce sont des modèles, pas des avis juridiques.
 - Si vous ajoutez des témoins, des statistiques ou un service de formulaire, mettez à jour la politique de confidentialité (Loi 25).
 - La bande dessinée garde une transcription texte : conservez-la pour chaque nouvel épisode.
+
+## Accueil des personnes âgées (débutants)
+
+- Accueil : gros bouton « Commencer » vers le premier épisode, étapes, promesses et glossaire (`_includes/debut.html`, `_includes/glossaire.html`). Les textes sont dans `_data/bd_i18n.yml` (clés `start_*`, `safe_*`, `gloss`).
+- Taille du texte : boutons A−/A+ (4 niveaux, 18 px par défaut), mémorisée dans le navigateur.
+- Épisodes : barre d'étapes (lire, quiz, fiche), boutons « Étape suivante », bouton d'écoute (voix de l'appareil, pas de fichier audio) et envoi à un proche par courriel.
+- Animation de la page d'accueil : à l'arrêt par défaut.
+- Menu simplifié : Domaines, La BD, À propos, Nous joindre.
+- À fournir par vous : un moyen d'aide humaine (courriel dans `contact.email`; ajoutez un numéro de téléphone si vous voulez en offrir un) et la version audio enregistrée si vous voulez mieux que la voix de l'appareil.
+- Test avec de vraies personnes : voir `docs/TEST-UTILISATEURS.md`.
+
+## Page « J'ai un doute maintenant »
+
+- Pages : `j-ai-un-doute.md` (FR) et `en/im-in-doubt.md` (EN). Lien dans le menu, le pied de page et le bloc d'accueil.
+- Contenu (questions, étapes, sources) : `_data/doute.yml`. Chaque étape est marquée `verifie` (confirmée par les sources listées) ou `general`. Quand vous modifiez un conseil, gardez le bon statut et vérifiez les coordonnées officielles.
+- Sans JavaScript, toute la page reste lisible (toutes les situations affichées à la suite).

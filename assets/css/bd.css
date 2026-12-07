@@ -137,3 +137,61 @@ html:not(.js) .bd .quiz-static{display:block}
 /* WCAG 2.2 · 2.5.8 taille des cibles */
 .bd-back a{display:inline-block;padding-block:.35rem;min-height:24px}
 .bd .opt input{width:1.5rem;height:1.5rem}
+
+/* accordéon version texte */
+.bd .tr-acc{margin-top:.6rem}
+.bd .tr-acc>summary{cursor:pointer;font-weight:800;color:var(--secink);background:var(--secbg);border:1px solid var(--sec);border-radius:10px;padding:.7rem 1rem;list-style:none;display:flex;align-items:center;gap:.6rem;min-height:44px}
+.bd .tr-acc>summary::-webkit-details-marker{display:none}
+.bd .tr-acc>summary::before{content:"";width:.55rem;height:.55rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.bd .tr-acc[open]>summary::before{transform:rotate(45deg)}
+.bd .tr-acc>summary:hover{filter:brightness(.97)}
+.bd .tr-acc>p.muted{margin-top:1rem}
+@media (prefers-reduced-motion:reduce){.bd .tr-acc>summary::before{transition:none}}
+
+/* parcours guidé */
+.bd .etapes{margin:0 0 1.2rem}
+.bd .etapes ol{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0}
+.bd .etapes a{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--txt);font-weight:700;text-decoration:none}
+.bd .etapes a:hover{border-color:var(--sec)}
+.bd .etapes b{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--sec-d);color:var(--btn-ink)}
+.bd .ep-outils{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.2rem 0 1.4rem}
+.bd .ep-outils .btn{min-height:44px}
+.bd .next-step{margin:1.2rem 0 1.6rem;text-align:center}
+.bd .btn-gros,.btn-gros{display:inline-block;background:var(--sec-d);color:var(--btn-ink);border:2px solid var(--sec-d);border-radius:14px;padding:1rem 1.8rem;font-size:1.15rem;font-weight:800;text-decoration:none;line-height:1.3;max-width:100%;cursor:pointer;font-family:inherit}
+.bd .pager .pg.next{background:var(--sec-d);color:var(--btn-ink);border-color:var(--sec-d);font-size:1.1rem;font-weight:800}
+.bd .pager .pg.next small{color:inherit;font-size:.85rem}
+.bd .pager .pg.prev{font-size:.9rem}
+@media (max-width:520px){.bd .pager{grid-template-columns:1fr}.bd .pager .pg.next{order:-1}}
+@media print{.bd .etapes,.bd .ep-outils,.bd .next-step{display:none}}
+.theme-jour .bd a.btn-gros,.bd a.btn-gros,.bd a.btn-gros:visited{color:var(--btn-ink)}
+.bd .tip>div,.bd .bq,.bd .bsec,.bd .obj{min-width:0}
+.bd fieldset{min-width:0}
+.bd p,.bd li{overflow-wrap:break-word}
+.theme-jour .bd .pager a.pg.next,.theme-jour .bd .pager a.pg.next small,.bd .pager a.pg.next small{color:var(--btn-ink)}
+.bd .tip{min-width:0;flex-wrap:wrap}.bd .tip>div{flex:1 1 12rem}.bd .tip h3{overflow-wrap:anywhere}.gcarte,.dcarte{min-width:0;overflow-wrap:anywhere}
+.bd .ep-audio{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:.4rem 0 1rem}
+.bd .ep-audio h2{font-size:1.15rem;margin:0 0 .6rem}
+.bd .ep-audio audio{width:100%;min-height:44px}
+.bd .ep-audio p{margin:.6rem 0 0;font-size:.9rem}
+@media print{.bd .ep-audio{display:none}}
+
+/* page « J'ai un doute » */
+.doute{max-width:46rem}
+.doute-urgence{background:var(--chbg);color:var(--ch-ink);border:1px solid var(--warm-bd);border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem}
+.doute-intro{font-size:1.05rem}
+.doute-n{margin:1.4rem 0;padding:1.2rem 1.3rem;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.doute-n:focus{outline:3px solid var(--sec);outline-offset:3px}
+.doute-n h2{font-size:1.45rem;line-height:1.25;margin:0 0 .8rem}
+.doute-choix{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.doute-choix .btn-gros{display:block;text-align:left;width:100%}
+.doute-etapes{margin:.6rem 0 1rem;padding-left:1.4rem}
+.doute-etapes li{margin:.7rem 0;font-size:1.05rem}
+.doute-tel{margin:1rem 0}
+.doute-nav{margin:1rem 0 0;font-size:.95rem}
+.doute-nav a{display:inline-block;padding:.4rem 0;min-height:44px}
+.doute-sources{margin-top:2rem}
+.doute-sources li{margin:.4rem 0}
+.doute.doute-js .doute-n[hidden]{display:none}
+.menu-liens .menu-doute{font-weight:800}
+.debut-doute{margin:0 0 1.2rem}
+@media print{.doute .doute-n[hidden]{display:block}.doute-nav,.doute-choix{display:none}}

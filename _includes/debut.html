@@ -1,0 +1,25 @@
+{%- comment -%} Bloc « Commencer ici » : un seul chemin, des promesses claires. Paramètres : l, first, email {%- endcomment -%}
+{%- assign _tl = site.data.bd_i18n[include.l] -%}
+<section class="debut wrap" aria-labelledby="debut-t">
+  <h2 id="debut-t">{{ _tl.start_title }}</h2>
+  <p class="debut-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ _tl.doubt_link }}</a></p>
+  <div class="debut-grille">
+    <div class="debut-carte">
+      <h3>{{ _tl.start_steps_title }}</h3>
+      <ol class="debut-etapes">
+        <li>{{ _tl.start_step1 }}</li>
+        <li>{{ _tl.start_step2 }}</li>
+        <li>{{ _tl.start_step3 }}</li>
+      </ol>
+    </div>
+    <div class="debut-carte rassure">
+      <h3>{{ _tl.safe_title }}</h3>
+      <ul>
+        <li>{{ _tl.safe_1 }}</li>
+        <li>{{ _tl.safe_2 }}</li>
+      </ul>
+      {%- if include.email != "" %}<p class="aide">{{ _tl.help_line }} <a href="mailto:{{ include.email }}">{{ include.email }}</a></p>{% endif %}
+    </div>
+  </div>
+  {% include glossaire.html l=include.l %}
+</section>

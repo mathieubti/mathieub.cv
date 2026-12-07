@@ -50,6 +50,22 @@ Chaque épisode existe en deux versions reliées par le champ `ref` (exemple : `
 6. En anglais, la mascotte s'appelle « Shield » et la marque « DIGITAL SHIELD » (« Bouclier » et « BOUCLIER NUMÉRIQUE » en français). Devise anglaise : « Inform • Prevent • Protect ». Phrase-clé : « We stop. We check. We talk. »
 7. Si une version manque, le lien de changement de langue n'apparaît pas sur cet épisode : publiez toujours les deux.
 
+## Audio de l'épisode (facultatif, recommandé)
+
+Chaque épisode peut avoir un fichier audio (mp3) qui lit le titre, les cases, les points à retenir et la devise. S'il y a un champ `audio:` dans l'épisode, la page affiche un lecteur ; sinon, elle propose la lecture avec la voix de l'appareil.
+
+**Option A — générer la voix avec l'outil du projet** (`tools/audio.py`, voix de synthèse) :
+
+1. Installer : `pip install kokoro-onnx soundfile` et avoir `ffmpeg`.
+2. Télécharger deux fichiers de la page GitHub « thewh1teagle/kokoro-onnx », version `model-files-v1.0` : `kokoro-v1.0.onnx` et `voices-v1.0.bin`. Les mettre dans un dossier, par exemple `~/kokoro`.
+3. Lancer, depuis la racine du site : `KOKORO_DIR=~/kokoro python3 tools/audio.py _episodes/NN-sujet.md` (et la version `_episodes_en/…`). Le fichier est créé dans `assets/uploads/bd/audio/`.
+4. Ajouter dans l'épisode : `audio: /assets/uploads/bd/audio/NN-sujet.mp3` (ou utiliser le champ « Audio » dans l'administration).
+5. **Écouter le fichier en entier avant de publier** : surveiller les noms propres, les chiffres et les sigles.
+
+**Option B — enregistrer votre propre voix** : exportez un mp3 mono et ajoutez-le avec le champ « Audio ». C'est souvent plus chaleureux.
+
+Si vous modifiez le texte d'un épisode, régénérez l'audio : il ne se met pas à jour tout seul.
+
 ## Étape 4 — Choisir la date de publication
 - **Publier tout de suite** : mettez la date d'aujourd'hui (ou passée).
 - **Programmer** : mettez une date future (par exemple jeudi prochain). L'épisode reste caché jusqu'à cette date. Il apparaît à la première reconstruction du site **après** cette date. Pour que ce soit automatique : GitHub le fait chaque jour (déjà configuré dans `.github/workflows/pages.yml`) ; sur GitLab, créez une fois un pipeline planifié (voir « GitLab » plus bas).

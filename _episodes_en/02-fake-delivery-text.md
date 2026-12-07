@@ -11,6 +11,7 @@ level: "Beginner"
 image: /assets/uploads/bd/en/episode-02-fake-delivery-text.webp
 image_share: /assets/uploads/bd/en/episode-02-fake-delivery-text-share.jpg
 thumb: /assets/uploads/bd/en/episode-02-fake-delivery-text-thumb.webp
+audio: /assets/uploads/bd/audio/02-fake-delivery-text.mp3
 image_alt: "Educational comic by DIGITAL SHIELD, The Adventures of Shield, episode 2: The Fake Delivery Text. A boy receives a text message saying his package is blocked and asking him to click a link. He asks his mother whether he has to pay. His mother raises her hand and tells him not to click unknown links. The robot Shield, whose body is shaped like a blue shield, appears and warns that the message could be a scam, because scammers can copy the look of delivery companies. The father and the boy check together on the company's official website, using a computer. The family is relieved to have avoided the trap. A yellow box sums up three reflexes: don't click, verify, report. At the top right, the DIGITAL SHIELD logo with a maple leaf. Closing message at the bottom: We stop. We check. We talk. Taking a few minutes to check can prevent big losses and a lot of worry. Digital security is a family affair!"
 summary: "A text says a package is blocked and asks you to click to pay small fees. Learn to recognize this trap (“smishing”) and to react calmly."
 objective: "Recognize a fake delivery text and know the safe reflexes: don't click, verify on the official site, report."

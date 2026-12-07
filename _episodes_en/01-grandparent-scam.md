@@ -11,6 +11,7 @@ level: "Beginner"
 image: /assets/uploads/bd/en/episode-01-grandparent-scam.webp
 image_share: /assets/uploads/bd/en/episode-01-grandparent-scam-share.jpg
 thumb: /assets/uploads/bd/en/episode-01-grandparent-scam-thumb.webp
+audio: /assets/uploads/bd/audio/01-grandparent-scam.mp3
 image_alt: "Educational comic by DIGITAL SHIELD, The Adventures of Shield, episode 1: The “Grandparent” Scam. At the top, the mascot robot Shield, whose body is shaped like a blue shield, waves. A grandmother on the phone hears a worrying call: someone pretends to be her grandson, says he had an accident and asks for money right away, insisting that she tell no one. Her grandson and his mother, watching, tell her it might be a scam. A picture shows a hooded scammer on the phone, with three tricks: imitating a voice, showing a fake number and asking for money by transfer or gift cards. A panel lists five reflexes: hang up, verify, talk, give nothing, create a secret word. A grandfather and his granddaughter give a thumbs-up: if in doubt, check before acting. A last panel explains what to do if money has already been sent: contact the bank, report to the police, inform the Canadian Anti-Fraud Centre and keep the evidence. Final message at the bottom: We stop. We check. We talk."
 summary: "Someone calls pretending to be a grandchild in trouble and demands money right away. Learn to stay calm, check and talk to someone."
 objective: "Recognize a call from a fake relative in distress and know how to react, so you don't send money under pressure."
