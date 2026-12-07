@@ -1047,10 +1047,12 @@ collections:
     - name: image
       label: Image de la bande dessinée
       widget: image
-      hint: Planche complète (idéalement 1312 × 1199 px, format .webp ou .png).
+      required: false
+      hint: Facultatif (l'épisode s'affiche sans planche tant qu'elle manque). Planche complète (idéalement 1312 × 1199 px, format .webp ou .png).
     - name: image_alt
       label: Texte alternatif de l'image (description détaillée)
       widget: text
+      required: false
     - name: audio
       label: Audio de l'épisode (fichier .mp3)
       widget: file
@@ -1289,10 +1291,12 @@ collections:
     - name: image
       label: Image de la bande dessinée
       widget: image
-      hint: Planche complète (idéalement 1312 × 1199 px, format .webp ou .png).
+      required: false
+      hint: Facultatif (l'épisode s'affiche sans planche tant qu'elle manque). Planche complète (idéalement 1312 × 1199 px, format .webp ou .png).
     - name: image_alt
       label: Texte alternatif de l'image (description détaillée)
       widget: text
+      required: false
     - name: audio
       label: Audio de l'épisode (fichier .mp3)
       widget: file

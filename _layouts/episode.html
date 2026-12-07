@@ -32,12 +32,16 @@ layout: default
     </ol>
   </nav>
 
+  {%- if page.image %}
   <figure class="comic" id="ep-comic">
     <a href="{{ page.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ tx.open_image }}">
       <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1312" height="1199">
     </a>
     <figcaption>{{ page.motto | escape }} · <a href="#transcription">{{ tx.read_text }}</a></figcaption>
   </figure>
+  {%- else %}
+  <div class="comic comic-soon" id="ep-comic" role="note"><p><strong>🎨 {{ tx.art_soon }}</strong></p><p>{{ tx.art_soon_note }} <a href="#transcription">{{ tx.read_text }}</a></p></div>
+  {%- endif %}
 
   {%- if page.audio %}
   <section class="ep-audio" aria-labelledby="audio-t">
@@ -64,7 +68,7 @@ layout: default
 
   <section class="bsec" id="transcription" aria-labelledby="t-transcription">
     <h2 id="t-transcription">{{ tx.read_title }}</h2>
-    <details class="tr-acc" id="transcription-details">
+    <details class="tr-acc" id="transcription-details"{% unless page.image %} open{% endunless %}>
     <summary>{{ tx.read_show }}</summary>
     <p class="muted">{{ tx.read_intro }}</p>
     <ol class="panels">

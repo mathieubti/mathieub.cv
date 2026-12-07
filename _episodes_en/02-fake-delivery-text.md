@@ -102,5 +102,5 @@ verification:
     - "The Government of Québec pages were not accessible during the check: the resource is listed without a date and without confirmed content."
     - "The 7726 service: the Get Cyber Safe page does not specify which providers support it; if in doubt, ask your mobile service provider."
     - "Translated from the French original. The English pages of the Canadian Centre for Cyber Security, the Competition Bureau and the Canadian Anti-Fraud Centre were consulted on December 4, 2026."
-next_suggestion: "Episode 3: “The fake bank advisor”, to learn to recognize a call that claims to protect your money."
+next_suggestion: "Episode 3: “The fake tax agent”, to learn how to react to a call that threatens and demands money."
 ---

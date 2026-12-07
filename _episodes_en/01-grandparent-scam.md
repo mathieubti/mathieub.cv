@@ -97,5 +97,5 @@ verification:
   caveats:
     - "The Sûreté du Québec document has no visible date: re-check before wide distribution."
     - "Translated from the French original. The English pages of the Government of Canada and of the Canadian Anti-Fraud Centre were consulted on December 4, 2026."
-next_suggestion: "Episode 3: “The fake bank advisor”, to learn to recognize a call that claims to protect your money."
+next_suggestion: "Episode 3: “The fake tax agent”, to learn how to react to a call that threatens and demands money."
 ---

@@ -1,0 +1,42 @@
+{%- assign _tl = site.data.bd_i18n[include.l] -%}
+{%- assign _c = site.data.commentfaire[include.l] -%}
+{%- if include.g -%}
+{%- assign _g = _c.guides | where: "id", include.g | first -%}
+<div class="bd cf">
+  <p class="cf-back"><a href="{{ _c.index_url | relative_url }}">{{ _c.back }}</a></p>
+  <p class="doute-intro">{{ _g.intro }}</p>
+  {%- for sec in _g.sections %}
+  <section class="cf-sec" aria-labelledby="cf-{{ forloop.index }}">
+    <h2 id="cf-{{ forloop.index }}">{{ sec.h }}</h2>
+    <ol class="doute-etapes">
+      {%- for s in sec.steps %}<li>{{ s.t }} <span class="tag {{ s.s }}">{% if s.s == "verifie" %}{{ _tl.official }}{% else %}{{ _tl.general }}{% endif %}</span></li>{% endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+  {%- if _g.cafc %}<p class="doute-tel"><a class="btn-gros" href="tel:{{ _c.cafc_tel }}">📞 {{ _c.call_cafc }}</a></p>{% endif %}
+  <section class="cf-sec" aria-labelledby="cf-lim">
+    <h2 id="cf-lim">{{ _c.limits_h }}</h2>
+    <ul class="cf-lim">
+      {%- for s in _g.limits %}<li>{{ s.t }} <span class="tag {{ s.s }}">{% if s.s == "verifie" %}{{ _tl.official }}{% else %}{{ _tl.general }}{% endif %}</span></li>{% endfor %}
+    </ul>
+  </section>
+  <p class="cf-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ _c.doubt }}</a></p>
+  <section class="doute-sources" aria-labelledby="cf-src">
+    <h2 id="cf-src">{{ _c.sources_title }}</h2>
+    <p class="muted">{{ _c.sources_note }}</p>
+    <ul>
+      {%- for s in _g.sources %}<li>{{ s.org }} — <a href="{{ s.u }}" rel="noopener">{{ s.t }}</a> ({{ s.d }})</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{%- else -%}
+<div class="bd cf">
+  <p class="doute-intro">{{ _c.index_intro }}</p>
+  <ul class="cf-liste">
+    {%- for g in _c.guides %}
+    <li><h2><a href="{{ _c.guide_url | replace: '%s', g.id | relative_url }}">{{ g.title }}</a></h2><p>{{ g.summary }}</p></li>
+    {%- endfor %}
+  </ul>
+  <p class="cf-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ _c.doubt }}</a></p>
+</div>
+{%- endif -%}

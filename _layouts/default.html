@@ -76,7 +76,7 @@
         {%- if site.episodes.size > 0 and s.menu.bd != "" %}<a href="{{ bd_url }}"{% if page.url contains '/bd/' %} aria-current="page"{% endif %}>{{ s.menu.bd | escape }}</a>{% endif %}
         {%- if s.about.title != "" %}<a href="{{ home }}#apropos">{{ s.menu.about | escape }}</a>{% endif %}
         {%- assign extra = site.pages | where: "show_in_menu", true | sort: "order" %}
-        {%- for p in extra %}{% assign pl = p.lang | default: "fr" %}{% if is_en and pl == "en" or is_en == false and pl == "fr" %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endif %}{% endfor %}
+        {%- for p in extra %}{% assign pl = p.lang | default: "fr" %}{% assign _cur = "fr" %}{% if is_en %}{% assign _cur = "en" %}{% endif %}{% if pl == _cur %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endif %}{% endfor %}
         {%- if has_contact %}<a class="cta" href="{{ home }}#contact">{{ s.menu.contact | escape }}</a>{% endif %}
         {%- if alt_url %}<a class="lang-sw" href="{{ alt_url | relative_url }}" lang="{% if is_en %}fr{% else %}en{% endif %}" hreflang="{% if is_en %}fr{% else %}en{% endif %}" aria-label="{% if is_en %}FR{% else %}EN{% endif %} – {{ tl.switch_label }}">{% if is_en %}FR{% else %}EN{% endif %}</a>{% endif %}
       </nav>
@@ -96,7 +96,7 @@
 
   <footer>
     <span><b>{{ s.name | escape }}</b> · {{ s.footer.text | escape }} · © {{ site.time | date: "%Y" }}</span>
-    <nav class="foot-nav" aria-label="{{ tl.foot_nav }}"><a href="{{ tl.doubt_url | relative_url }}">{{ tl.menu_doubt }}</a> {% if is_en %}<a href="{{ '/en/legal-notice/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/en/privacy/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/en/accessibility/' | relative_url }}">{{ tl.foot_a11y }}</a>{% else %}<a href="{{ '/mentions-legales/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/confidentialite/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/accessibilite/' | relative_url }}">{{ tl.foot_a11y }}</a>{% endif %}</nav>
+    <nav class="foot-nav" aria-label="{{ tl.foot_nav }}"><a href="{{ tl.doubt_url | relative_url }}">{{ tl.menu_doubt }}</a> <a href="{{ tl.howto_url | relative_url }}">{% if is_en %}How-to guides{% else %}Comment faire{% endif %}</a> {% if is_en %}<a href="{{ '/en/legal-notice/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/en/privacy/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/en/accessibility/' | relative_url }}">{{ tl.foot_a11y }}</a>{% else %}<a href="{{ '/mentions-legales/' | relative_url }}">{{ tl.foot_legal }}</a> <a href="{{ '/confidentialite/' | relative_url }}">{{ tl.foot_privacy }}</a> <a href="{{ '/accessibilite/' | relative_url }}">{{ tl.foot_a11y }}</a>{% endif %}</nav>
     <span class="st"><span class="led"></span> {{ s.footer.tagline | escape }}</span>
   </footer>
 

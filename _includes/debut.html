@@ -2,7 +2,7 @@
 {%- assign _tl = site.data.bd_i18n[include.l] -%}
 <section class="debut wrap" aria-labelledby="debut-t">
   <h2 id="debut-t">{{ _tl.start_title }}</h2>
-  <p class="debut-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ _tl.doubt_link }}</a></p>
+  <p class="debut-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ _tl.doubt_link }}</a> <a class="btn btn-neutre" href="{{ _tl.howto_url | relative_url }}">{{ _tl.howto_link }}</a></p>
   <div class="debut-grille">
     <div class="debut-carte">
       <h3>{{ _tl.start_steps_title }}</h3>

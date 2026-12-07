@@ -28,4 +28,4 @@ defaults:
     values: { layout: episode }
 future: false
 
-exclude: [README.md, BDreadme.md, docs, Gemfile, Gemfile.lock, scripts, vendor, _config.ci.yml, public]
+exclude: [README.md, BDreadme.md, docs, tools, Gemfile, Gemfile.lock, scripts, vendor, _config.ci.yml, public]

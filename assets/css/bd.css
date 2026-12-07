@@ -195,3 +195,29 @@ html:not(.js) .bd .quiz-static{display:block}
 .menu-liens .menu-doute{font-weight:800}
 .debut-doute{margin:0 0 1.2rem}
 @media print{.doute .doute-n[hidden]{display:block}.doute-nav,.doute-choix{display:none}}
+
+/* pages « Comment faire » */
+.cf{max-width:46rem}
+.cf-liste{list-style:none;margin:1rem 0;padding:0;display:grid;gap:1rem}
+.cf-liste li{padding:1.1rem 1.3rem;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.cf-liste h2{font-size:1.35rem;margin:0 0 .3rem}
+.cf-liste a{display:inline-block;padding:.3rem 0}
+.cf-liste p{margin:0}
+.cf-sec{margin:1.4rem 0;padding:1.1rem 1.3rem;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.cf-sec h2{font-size:1.35rem;margin:0 0 .6rem}
+.cf-lim{margin:0;padding-left:1.3rem}
+.cf-lim li{margin:.6rem 0}
+.cf-back a,.cf-doute a{display:inline-block;min-height:44px;padding:.5rem 0}
+.cf-doute{margin:1.2rem 0}
+
+/* épisode sans planche illustrée */
+.comic-soon{margin:1rem 0;padding:1rem 1.2rem;background:var(--chbg);color:var(--ch-ink);border:1px dashed var(--warm-bd);border-radius:14px}
+.comic-soon p{margin:.3rem 0}
+.ep-img-soon{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:var(--panel);border-bottom:1px solid var(--line);text-decoration:none}
+.ep-img-soon span{font-size:2rem;font-weight:800;color:var(--secink)}
+.faq-index{margin:1rem 0;padding-left:1.3rem}
+.faq-index li{margin:.2rem 0}
+.faq-index a{display:inline-block;padding:.25rem 0}
+.faq .muted a{overflow-wrap:anywhere}
+.bd .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.bd .opt span{min-width:0;overflow-wrap:anywhere}

@@ -112,3 +112,19 @@ Puis ouvrez http://localhost:4000.
 - Pages : `j-ai-un-doute.md` (FR) et `en/im-in-doubt.md` (EN). Lien dans le menu, le pied de page et le bloc d'accueil.
 - Contenu (questions, étapes, sources) : `_data/doute.yml`. Chaque étape est marquée `verifie` (confirmée par les sources listées) ou `general`. Quand vous modifiez un conseil, gardez le bon statut et vérifiez les coordonnées officielles.
 - Sans JavaScript, toute la page reste lisible (toutes les situations affichées à la suite).
+
+## Pages « Comment faire »
+- Contenu : `_data/commentfaire.yml` (FR et EN). Chaque étape a un statut `verifie` (confirmée dans la source citée) ou `general`.
+- Chaque guide a une page dans `comment-faire/` et `en/how-to/` (inclusion `_includes/commentfaire.html`). Pour ajouter un guide : ajouter l'entrée dans les deux langues du YAML puis copier une page existante.
+- Les étapes d'appareils (iPhone, Android) changent avec les mises à jour : revérifier les pages sources citées au moins une fois par an.
+- Limites : captures d'écran non incluses ; les étapes de transfert au 7726 et d'activation de la double vérification par service sont des conseils généraux.
+
+## Épisodes 3 à 7 (sans planche illustrée)
+- Épisodes : faux agent du fisc, faux soutien technique, faux ami en ligne, promesse de gros rendements, faux courriel de la banque (FR et EN). Ils sont générés avec du texte, quiz, aide-mémoire, sources et audio ; **les planches illustrées sont à fournir**.
+- Tant que `image:` est absent du fichier de l'épisode, la page affiche « La planche illustrée arrive bientôt », ouvre la version texte et la liste des épisodes montre une vignette de remplacement. Pour ajouter la planche : renseigner `image`, `image_alt`, `thumb`, `image_share` (ou le champ « Image » dans l'administration).
+- Les dates de publication sont au 6 décembre 2026 : modifiez `date:` pour étaler la publication (avec `future: false`, un épisode daté dans le futur est masqué jusqu'à cette date après reconstruction du site).
+- Les sources sont des pages officielles lues le 6 décembre 2026 (copies enregistrées) : revérifiez avant publication. Voir le bloc `verification` de chaque épisode pour les limites.
+- Si vous modifiez le texte d'un épisode, régénérez l'audio (`tools/audio.py`).
+
+## FAQ
+- Contenu : `_data/faq.yml` (FR et EN), pages `faq.md` et `en/faq.md`. Chaque réponse cite sa source officielle et sa date. Les questions dont la réponse n'a pas pu être vérifiée (ex. « que fait la police après une plainte ? ») ne sont volontairement pas incluses.

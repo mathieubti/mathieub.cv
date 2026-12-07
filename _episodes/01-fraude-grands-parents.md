@@ -96,5 +96,5 @@ verification:
     - "Le mot secret en famille, la voix imitée par l'intelligence artificielle, les cartes-cadeaux et la cryptomonnaie dans ce scénario, contacter la banque et garder les preuves figurent dans la bande dessinée, mais n'ont pas été confirmés dans les pages officielles consultées. Ils sont présentés comme des conseils généraux et n'apparaissent pas dans la fiche mémo."
   caveats:
     - "Le document de la Sûreté du Québec ne porte aucune date visible : à revérifier avant diffusion large."
-next_suggestion: "Épisode 3 : « Le faux conseiller bancaire », pour apprendre à reconnaître un appel qui prétend protéger votre argent."
+next_suggestion: "Épisode 3 : « Le faux agent du fisc », pour apprendre à réagir à un appel qui menace et exige de l'argent."
 ---

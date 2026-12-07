@@ -1,0 +1,103 @@
+# FAQ : chaque réponse reprend uniquement ce que la source citée affirme (s: verifie) ; sinon s: general. Dates = consultation du 6 décembre 2026.
+fr:
+  title: "Questions fréquentes"
+  intro: "Des réponses courtes, tirées de sources officielles. Les questions sans réponse officielle vérifiée ne sont pas incluses."
+  src_h: "Source"
+  more: "Voir aussi :"
+  items:
+    - q: "Puis-je faire confiance à un texto de livraison avec un lien ?"
+      a: "Non, pas sans vérifier. Ne cliquez sur aucun lien et ne composez pas le numéro indiqué dans le message. Si vous attendez vraiment un colis, vérifiez-le vous-même sur le site officiel du transporteur."
+      s: verifie
+      src: [{ org: "Centre canadien pour la cybersécurité", t: "Hameçonnage par message texte (ITSAP.00.103)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modifiée le 24 avril 2026" }]
+      links: [{ t: "Épisode 2 : Le faux texto de livraison", u: "/bd/02-faux-texto-livraison/" }, { t: "Signaler un texto au 7726", u: "/comment-faire/signaler-un-texto/" }]
+    - q: "L'Agence du revenu du Canada peut-elle me menacer d'arrestation au téléphone ?"
+      a: "Non. L'Agence ne menace pas d'arrestation, d'emprisonnement ni d'expulsion, et n'exige pas de paiement immédiat par virement Interac, cryptomonnaie, carte prépayée ou carte-cadeau. Si l'appel semble suspect, raccrochez, trouvez le numéro officiel et appelez à ce numéro."
+      s: verifie
+      src: [{ org: "Agence du revenu du Canada", t: "Reconnaître une arnaque", u: "https://www.canada.ca/fr/agence-revenu/organisation/arnaques-fraudes/reconnaitre-arnaque.html", d: "modifiée le 13 novembre 2026" }]
+      links: [{ t: "Épisode 3 : Le faux agent du fisc", u: "/bd/03-faux-agent-fisc/" }]
+    - q: "Quelqu'un m'appelle pour dire que mon ordinateur est infecté. Que faire ?"
+      a: "Raccrochez. Selon le Bureau de la concurrence, la plupart des fabricants légitimes n'appellent pas pour signaler un ordinateur compromis. N'autorisez personne à accéder à distance à votre ordinateur et ne donnez jamais votre numéro de carte au téléphone, sauf si vous avez composé vous-même un numéro provenant d'une source fiable."
+      s: verifie
+      src: [{ org: "Bureau de la concurrence du Canada", t: "Fraudes liées à une offre de services", u: "https://bureau-concurrence.canada.ca/fr/fraude-arnaques/conseils-astuces/fraudes-liees-offre-services", d: "modifiée le 19 janvier 2022" }]
+      links: [{ t: "Épisode 4 : Le faux soutien technique", u: "/bd/04-faux-soutien-technique/" }]
+    - q: "Le cadenas à côté de l'adresse prouve-t-il qu'un site est honnête ?"
+      a: "Non. Le Centre canadien pour la cybersécurité conseille de ne pas se fier uniquement à la présence d'un cadenas. Regardez aussi l'adresse, les prix, les coordonnées et les politiques du commerce."
+      s: verifie
+      src: [{ org: "Centre canadien pour la cybersécurité", t: "Faire des achats en ligne en toute sécurité (ITSAP.00.071)", u: "https://www.cyber.gc.ca/fr/orientation/faire-des-achats-en-ligne-en-toute-securite-itsap00071", d: "mise à jour en octobre 2026" }]
+      links: [{ t: "Reconnaître un vrai site Web", u: "/comment-faire/reconnaitre-un-vrai-site/" }]
+    - q: "Quelle longueur donner à une phrase de passe ?"
+      a: "Le Centre canadien pour la cybersécurité recommande une suite d'au moins 4 mots et 15 caractères, et au moins 12 caractères pour un mot de passe classique. Utilisez un mot de passe ou une phrase de passe différent pour chaque compte."
+      s: verifie
+      src: [{ org: "Centre canadien pour la cybersécurité", t: "Pratiques exemplaires de création de phrases de passe et de mots de passe (ITSAP.30.032)", u: "https://www.cyber.gc.ca/sites/default/files/ITSAP.30.032-exemplaires-creation-phrases-passe-mots-passe-fra.pdf", d: "février 2024" }]
+      links: [{ t: "Des mots de passe solides", u: "/comment-faire/mots-de-passe-simples/" }]
+    - q: "Quelqu'un que je n'ai jamais rencontré me demande de l'argent. Que faire ?"
+      a: "N'envoyez jamais d'argent à une personne que vous n'avez jamais rencontrée. Le Centre antifraude du Canada cite comme signes avant-coureurs une déclaration d'amour d'un inconnu, un prétexte constant pour ne pas vous rencontrer et la demande de garder la relation secrète."
+      s: verifie
+      src: [{ org: "Centre antifraude du Canada", t: "Stratagèmes amoureux et stratagèmes de rencontre", u: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/romance-rencontre-fra.htm", d: "modifiée le 13 février 2025" }]
+      links: [{ t: "Épisode 5 : Le faux ami en ligne", u: "/bd/05-faux-ami-en-ligne/" }]
+    - q: "Un placement promet de gros rendements. Comment vérifier ?"
+      a: "Selon l'Autorité des marchés financiers (Québec), « de gros rendements sans risque, ça n'existe pas ». Vérifiez que la personne et la plateforme sont inscrites auprès de l'AMF. Ailleurs au Canada, vérifiez auprès de l'organisme de réglementation des valeurs mobilières de votre province ou territoire."
+      s: verifie
+      src: [{ org: "Autorité des marchés financiers", t: "Les fraudes liées aux cryptoactifs", u: "https://lautorite.qc.ca/grand-public/types-de-fraude/fraudes-cryptos", d: "aucune date visible dans la copie lue" }, { org: "Centre antifraude du Canada", t: "Investissement", u: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/investment-investissement-fra.htm", d: "modifiée le 18 octobre 2023" }]
+      links: [{ t: "Épisode 6 : La promesse de gros rendements", u: "/bd/06-promesse-gros-rendements/" }]
+    - q: "Comment savoir si un courriel qui semble venir de ma banque est faux ?"
+      a: "Cherchez les signes d'un courriel malveillant : expéditeur inconnu ou mal orthographié, ton pressant, salutation générique, liens ou codes QR inattendus, pièces jointes étranges. Ne cliquez pas : vérifiez en utilisant les coordonnées du site officiel, pas celles du courriel. Cette page ne parle pas spécifiquement des banques."
+      s: verifie
+      src: [{ org: "Centre canadien pour la cybersécurité", t: "Reconnaître les courriels malveillants (ITSAP.00.100)", u: "https://www.cyber.gc.ca/fr/orientation/reconnaitre-les-courriels-malveillants-itsap00100", d: "modifiée le 28 janvier 2026" }]
+      links: [{ t: "Épisode 7 : Le faux courriel de la banque", u: "/bd/07-faux-courriel-banque/" }]
+    - q: "Où signaler une fraude ?"
+      a: "Au Centre antifraude du Canada, en ligne ou au 1-888-495-8501. Pour un message texte frauduleux, vous pouvez aussi le transférer au 7726 (SPAM)."
+      s: verifie
+      src: [{ org: "Centre antifraude du Canada", t: "Signaler une fraude", u: "https://antifraudcentre-centreantifraude.ca/report-signalez-fra.htm", d: "page consultée, sans date de modification visible" }, { org: "Centre canadien pour la cybersécurité", t: "Hameçonnage par message texte (ITSAP.00.103)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modifiée le 24 avril 2026" }]
+      links: [{ t: "J'ai un doute maintenant", u: "/j-ai-un-doute/" }]
+en:
+  title: "Frequently asked questions"
+  intro: "Short answers drawn from official sources. Questions with no verified official answer are not included. The sources are mostly French-language pages."
+  src_h: "Source"
+  more: "See also:"
+  items:
+    - q: "Can I trust a delivery text with a link?"
+      a: "Not without checking. Don't click any link and don't call the number in the message. If you are really expecting a package, check it yourself on the carrier's official site."
+      s: verifie
+      src: [{ org: "Canadian Centre for Cyber Security", t: "Hameçonnage par message texte (ITSAP.00.103) (French page)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modified April 24, 2026" }]
+      links: [{ t: "Episode 2: The Fake Delivery Text", u: "/en/bd/02-fake-delivery-text/" }, { t: "Report a text to 7726", u: "/en/how-to/report-a-text/" }]
+    - q: "Can the Canada Revenue Agency threaten me with arrest over the phone?"
+      a: "No. The Agency does not threaten arrest, imprisonment or deportation, and does not demand immediate payment by Interac transfer, cryptocurrency, prepaid card or gift card. If a call seems suspicious, hang up, find the official number and call that number."
+      s: verifie
+      src: [{ org: "Canada Revenue Agency", t: "Reconnaître une arnaque (French page)", u: "https://www.canada.ca/fr/agence-revenu/organisation/arnaques-fraudes/reconnaitre-arnaque.html", d: "modified November 13, 2026" }]
+      links: [{ t: "Episode 3: The Fake Tax Agent", u: "/en/bd/03-fake-tax-agent/" }]
+    - q: "Someone calls to say my computer is infected. What do I do?"
+      a: "Hang up. According to the Competition Bureau, most legitimate manufacturers don't call to report a compromised computer. Don't let anyone access your computer remotely and never give your card number over the phone unless you dialed a number from a reliable source yourself."
+      s: verifie
+      src: [{ org: "Competition Bureau Canada", t: "Fraudes liées à une offre de services (French page)", u: "https://bureau-concurrence.canada.ca/fr/fraude-arnaques/conseils-astuces/fraudes-liees-offre-services", d: "modified January 19, 2022" }]
+      links: [{ t: "Episode 4: The Fake Tech Support", u: "/en/bd/04-fake-tech-support/" }]
+    - q: "Does the padlock next to the address prove a site is honest?"
+      a: "No. The Canadian Centre for Cyber Security advises not relying only on a padlock. Also look at the address, the prices, the contact details and the business's policies."
+      s: verifie
+      src: [{ org: "Canadian Centre for Cyber Security", t: "Faire des achats en ligne en toute sécurité (ITSAP.00.071) (French page)", u: "https://www.cyber.gc.ca/fr/orientation/faire-des-achats-en-ligne-en-toute-securite-itsap00071", d: "updated October 2026" }]
+      links: [{ t: "Spot a real website", u: "/en/how-to/spot-a-real-website/" }]
+    - q: "How long should a passphrase be?"
+      a: "The Canadian Centre for Cyber Security recommends a series of at least 4 words and 15 characters, and at least 12 characters for a regular password. Use a different password or passphrase for every account."
+      s: verifie
+      src: [{ org: "Canadian Centre for Cyber Security", t: "Pratiques exemplaires de création de phrases de passe et de mots de passe (ITSAP.30.032) (French PDF)", u: "https://www.cyber.gc.ca/sites/default/files/ITSAP.30.032-exemplaires-creation-phrases-passe-mots-passe-fra.pdf", d: "February 2024" }]
+      links: [{ t: "Strong passwords", u: "/en/how-to/simple-passwords/" }]
+    - q: "Someone I've never met asks me for money. What do I do?"
+      a: "Never send money to a person you have never met. The Canadian Anti-Fraud Centre lists as warning signs a declaration of love from a stranger, a constant excuse not to meet you, and a request to keep the relationship secret."
+      s: verifie
+      src: [{ org: "Canadian Anti-Fraud Centre", t: "Stratagèmes amoureux et stratagèmes de rencontre (French page)", u: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/romance-rencontre-fra.htm", d: "modified February 13, 2025" }]
+      links: [{ t: "Episode 5: The Fake Online Friend", u: "/en/bd/05-fake-online-friend/" }]
+    - q: "An investment promises big returns. How do I check?"
+      a: "According to the Autorité des marchés financiers (Québec), “big returns with no risk don't exist”. Check that the person and the platform are registered with the AMF. Elsewhere in Canada, check with your province's or territory's securities regulator."
+      s: verifie
+      src: [{ org: "Autorité des marchés financiers", t: "Les fraudes liées aux cryptoactifs (French page)", u: "https://lautorite.qc.ca/grand-public/types-de-fraude/fraudes-cryptos", d: "no visible date in the copy read" }, { org: "Canadian Anti-Fraud Centre", t: "Investissement (French page)", u: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/investment-investissement-fra.htm", d: "modified October 18, 2023" }]
+      links: [{ t: "Episode 6: The Promise of Big Returns", u: "/en/bd/06-promise-big-returns/" }]
+    - q: "How can I tell if an email that seems to come from my bank is fake?"
+      a: "Look for the signs of a malicious email: unknown or misspelled sender, pressing tone, generic greeting, unexpected links or QR codes, odd attachments. Don't click: verify using the official site's contact details, not those in the email. The source page does not specifically discuss banks."
+      s: verifie
+      src: [{ org: "Canadian Centre for Cyber Security", t: "Reconnaître les courriels malveillants (ITSAP.00.100) (French page)", u: "https://www.cyber.gc.ca/fr/orientation/reconnaitre-les-courriels-malveillants-itsap00100", d: "modified January 28, 2026" }]
+      links: [{ t: "Episode 7: The Fake Bank Email", u: "/en/bd/07-fake-bank-email/" }]
+    - q: "Where do I report a fraud?"
+      a: "To the Canadian Anti-Fraud Centre, online or at 1-888-495-8501. For a fraudulent text message, you can also forward it to 7726 (SPAM)."
+      s: verifie
+      src: [{ org: "Canadian Anti-Fraud Centre", t: "Signaler une fraude (French page)", u: "https://antifraudcentre-centreantifraude.ca/report-signalez-fra.htm", d: "page checked, no visible modification date" }, { org: "Canadian Centre for Cyber Security", t: "Hameçonnage par message texte (ITSAP.00.103) (French page)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modified April 24, 2026" }]
+      links: [{ t: "I have a doubt right now", u: "/en/im-in-doubt/" }]

@@ -101,5 +101,5 @@ verification:
     - "Les pages du Gouvernement du Québec n'étaient pas accessibles lors de la vérification : la ressource est listée sans date et sans contenu confirmé."
     - "Le service 7726 : la page de Pensez cybersécurité ne précise pas quels fournisseurs le prennent en charge ; en cas de question, voir son fournisseur de services mobiles."
     - "La page « Pensez cybersécurité » sur le 7726 est en anglais."
-next_suggestion: "Épisode 3 : « Le faux conseiller bancaire », pour apprendre à reconnaître un appel qui prétend protéger votre argent."
+next_suggestion: "Épisode 3 : « Le faux agent du fisc », pour apprendre à réagir à un appel qui menace et exige de l'argent."
 ---

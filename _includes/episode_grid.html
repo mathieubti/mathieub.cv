@@ -2,7 +2,9 @@
 <div class="grid">
   {%- for e in include.eps %}
   <article class="ep-card">
-    <a class="ep-img" href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ e.thumb | default: e.image | relative_url }}" alt="" width="640" height="585" loading="lazy"></a>
+    {%- assign _th = e.thumb | default: e.image -%}
+    {%- if _th %}<a class="ep-img" href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ _th | relative_url }}" alt="" width="640" height="585" loading="lazy"></a>
+    {%- else %}<a class="ep-img ep-img-soon" href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true"><span>🛡️ {% include num.html n=e.number %}</span></a>{% endif %}
     <div class="ep-body">
       <p class="ep-meta">{{ _tx.episode }} {% include num.html n=e.number %} · {% include date_l.html date=e.date l=_l %}</p>
       <h{{ include.h | default: 3 }}><a href="{{ e.url | relative_url }}">{{ e.title | escape }}</a></h{{ include.h | default: 3 }}>

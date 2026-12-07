@@ -1,0 +1,242 @@
+# Pages « Comment faire » (FR et EN). Statuts : verifie = confirmé dans la source listée ; general = conseil général non confirmé mot à mot.
+# Les étapes propres à un appareil (ex. menus) peuvent changer avec les mises à jour : vérifier périodiquement (voir README).
+fr:
+  title: "Comment faire"
+  index_intro: "Des guides courts, une étape à la fois. Chaque étape est étiquetée : « Source officielle » (confirmée dans la page citée) ou « Conseil général »."
+  index_url: "/comment-faire/"
+  guide_url: "/comment-faire/%s/"
+  open: "Voir le guide →"
+  steps_h: "Les étapes"
+  sources_title: "D'où viennent ces étapes"
+  sources_note: "Pages consultées le 6 décembre 2026. Les menus des téléphones changent selon le modèle et la version : si un nom diffère, cherchez le mot le plus proche."
+  limits_h: "À savoir"
+  call_cafc: "Appeler le Centre antifraude du Canada : 1-888-495-8501"
+  cafc_tel: "+18884958501"
+  back: "← Tous les guides"
+  doubt: "Un doute en ce moment ? Voyez quoi faire →"
+  guides:
+    - id: bloquer-un-numero
+      title: "Bloquer un numéro de téléphone"
+      summary: "iPhone et Android : empêcher un numéro de vous rappeler ou de vous écrire."
+      intro: "Bloquer un numéro prend moins d'une minute. Choisissez votre type de téléphone."
+      sections:
+        - h: "Sur iPhone"
+          steps:
+            - { s: verifie, t: "Ouvrez l'app Téléphone et touchez « Récents »." }
+            - { s: verifie, t: "Touchez le numéro à bloquer." }
+            - { s: verifie, t: "Descendez tout en bas et touchez « Bloquer ce correspondant »." }
+            - { s: verifie, t: "Pour un texto : ouvrez la conversation, touchez le nom ou le numéro en haut, descendez et touchez « Bloquer ce correspondant »." }
+        - h: "Sur Android (application Téléphone de Google)"
+          steps:
+            - { s: verifie, t: "Ouvrez l'application Téléphone, puis l'historique des appels (Récents)." }
+            - { s: verifie, t: "Touchez un appel venant du numéro à bloquer." }
+            - { s: verifie, t: "Touchez « Bloquer/Signaler comme spam »." }
+            - { s: general, t: "Sur d'autres marques (Samsung, etc.), le nom des boutons peut différer : cherchez « Bloquer » dans les détails de l'appel ou de la conversation." }
+      limits:
+        - { s: general, t: "Bloquer n'arrête pas un fraudeur qui change de numéro. Si vous avez un doute, ne rappelez pas : voyez la page « J'ai un doute »." }
+      sources:
+        - { org: "Assistance Apple", t: "Bloquer des numéros de téléphone, des contacts et des adresses courriel sur votre iPhone ou iPad", u: "https://support.apple.com/fr-ca/111104", d: "page publiée le 4 juin 2026" }
+        - { org: "Aide Google (application Téléphone)", t: "Bloquer ou débloquer un numéro de téléphone", u: "https://support.google.com/phoneapp/answer/6325463?hl=fr", d: "copie consultée ; certaines étapes exigent Android 6.0 ou plus récent" }
+    - id: signaler-un-texto
+      title: "Signaler un texto frauduleux au 7726"
+      summary: "Transférer le message suspect au 7726 (SPAM)."
+      intro: "Signaler un texto aide les fournisseurs à bloquer les fraudeurs. Ne touchez à aucun lien du message."
+      sections:
+        - h: "Les étapes"
+          steps:
+            - { s: verifie, t: "Ne cliquez sur aucun lien du message." }
+            - { s: verifie, t: "Ne composez pas le numéro indiqué dans le message. Au besoin, appelez le numéro inscrit au verso de votre carte." }
+            - { s: verifie, t: "Transférez le message suspect au numéro 7726 (SPAM)." }
+            - { s: verifie, t: "Vous pouvez aussi utiliser la fonction de signalement de votre application de messages, ou signaler au Centre antifraude du Canada." }
+            - { s: general, t: "Pour transférer : gardez le doigt appuyé sur le message, puis choisissez « Plus » ou « Transférer » (le nom varie selon le téléphone), tapez 7726 comme destinataire et envoyez." }
+            - { s: general, t: "Après le signalement, vous pouvez supprimer le message et bloquer le numéro (voir le guide « Bloquer un numéro »)." }
+      limits:
+        - { s: general, t: "La page officielle consultée ne détaille pas les gestes pour transférer sur chaque modèle : les étapes ci-dessus sur le transfert sont générales." }
+      cafc: true
+      sources:
+        - { org: "Centre canadien pour la cybersécurité", t: "Hameçonnage par message texte : comment se protéger (ITSAP.00.103)", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modifiée le 24 avril 2026" }
+    - id: reconnaitre-un-vrai-site
+      title: "Reconnaître un vrai site Web"
+      summary: "Les signes qui doivent vous faire hésiter avant d'acheter ou de vous connecter."
+      intro: "Un faux site peut sembler très professionnel. Aucun signe seul ne prouve qu'un site est honnête : comptez plutôt les signaux d'alarme."
+      sections:
+        - h: "Avant de commencer"
+          steps:
+            - { s: verifie, t: "Allez directement au site officiel du commerce plutôt que de cliquer sur un lien reçu (message, courriel, publicité, code QR)." }
+            - { s: general, t: "Tapez vous-même l'adresse, ou utilisez un favori que vous avez enregistré." }
+        - h: "Les signaux d'alarme"
+          steps:
+            - { s: verifie, t: "Des fautes d'orthographe dans l'adresse du site, qui imite un vrai commerce." }
+            - { s: verifie, t: "Un prix beaucoup plus bas que d'habitude, ou une offre « trop belle pour être vraie »." }
+            - { s: verifie, t: "Pas de coordonnées claires, ou des politiques de confidentialité, de retour et de remboursement floues ou introuvables." }
+            - { s: verifie, t: "Pression pour agir vite (« dernière chance », offre limitée)." }
+            - { s: verifie, t: "Demande de payer par virement, carte-cadeau ou cryptomonnaie." }
+            - { s: verifie, t: "Frais de livraison ou de douane inattendus, ou demande de renseignements personnels inutiles pour l'achat." }
+      limits:
+        - { s: verifie, t: "Le cadenas ne suffit pas : ne vous fiez pas uniquement à la présence d'un cadenas. Une connexion chiffrée ne garantit pas qu'un site est honnête." }
+        - { s: verifie, t: "Les fautes de grammaire ne sont plus un indice fiable : un site frauduleux peut être très bien écrit." }
+        - { s: general, t: "Au moindre doute, n'entrez ni carte de crédit ni mot de passe. Vous pouvez appeler le commerce à un numéro trouvé sur une vieille facture ou sur sa carte." }
+      sources:
+        - { org: "Centre canadien pour la cybersécurité", t: "Faire des achats en ligne en toute sécurité (ITSAP.00.071)", u: "https://www.cyber.gc.ca/fr/orientation/faire-des-achats-en-ligne-en-toute-securite-itsap00071", d: "mise à jour en octobre 2026" }
+        - { org: "Pensez cybersécurité", t: "Comment reconnaître un commerce en ligne frauduleux", u: "https://www.pensezcybersecurite.gc.ca/fr/blogues/comment-reconnaitre-un-commerce-en-ligne-frauduleux", d: "page de 2021 ; son conseil sur le cadenas est plus nuancé dans la page de 2026 ci-dessus, que nous suivons" }
+    - id: mots-de-passe-simples
+      title: "Des mots de passe solides, sans se casser la tête"
+      summary: "La phrase de passe et le gestionnaire de mots de passe, expliqués simplement."
+      intro: "Une phrase de passe est une suite de mots que vous retenez facilement. Plus elle est longue, plus elle est solide."
+      sections:
+        - h: "Créer une phrase de passe"
+          steps:
+            - { s: verifie, t: "Choisissez une suite de mots divers : au moins 4 mots et 15 caractères." }
+            - { s: verifie, t: "Pour un mot de passe classique, visez au moins 12 caractères." }
+            - { s: verifie, t: "Utilisez un mot de passe ou une phrase de passe différent pour chaque compte, surtout ceux qui contiennent des renseignements sensibles." }
+            - { s: general, t: "Évitez les noms de proches, les dates de naissance, les citations connues et les exemples vus dans un guide." }
+        - h: "Un gestionnaire de mots de passe, c'est quoi ?"
+          steps:
+            - { s: verifie, t: "C'est un outil qui crée et conserve les mots de passe à votre place, si vous avez du mal à en retenir beaucoup." }
+            - { s: verifie, t: "Protégez-le par un mot de passe robuste et une double vérification." }
+            - { s: verifie, t: "Le document officiel conseille d'y stocker seulement les mots de passe des comptes peu sensibles." }
+      limits:
+        - { s: general, t: "Faites-vous aider par une personne de confiance pour installer un gestionnaire, et ne communiquez jamais un mot de passe par téléphone ou par texto." }
+      sources:
+        - { org: "Centre canadien pour la cybersécurité", t: "Pratiques exemplaires de création de phrases de passe et de mots de passe (ITSAP.30.032)", u: "https://www.cyber.gc.ca/sites/default/files/ITSAP.30.032-exemplaires-creation-phrases-passe-mots-passe-fra.pdf", d: "février 2024" }
+    - id: double-verification
+      title: "Activer la double vérification"
+      summary: "Une deuxième preuve, en plus du mot de passe, pour protéger vos comptes."
+      intro: "Avec la double vérification (authentification multifacteur), un voleur qui connaît votre mot de passe ne peut pas entrer sans le deuxième élément."
+      sections:
+        - h: "Comprendre"
+          steps:
+            - { s: verifie, t: "Elle demande au moins deux éléments différents : ce que vous savez (mot de passe), ce que vous avez (application, texto, clé) ou ce qui vous caractérise (empreinte)." }
+            - { s: verifie, t: "Tous les services ne l'offrent pas : vérifiez que le vôtre la propose." }
+            - { s: verifie, t: "Commencez par les comptes qui contiennent des renseignements financiers ou personnels (banque, courriel)." }
+        - h: "L'activer, en général"
+          steps:
+            - { s: general, t: "Connectez-vous à votre compte et ouvrez les paramètres, section « Sécurité » ou « Connexion »." }
+            - { s: general, t: "Cherchez « Double vérification », « Vérification en deux étapes » ou « Authentification multifacteur » et suivez les instructions." }
+            - { s: general, t: "Si on vous remet des codes de secours, rangez-les en lieu sûr : ils servent si vous perdez votre téléphone." }
+            - { s: general, t: "Ne donnez jamais le code reçu à quelqu'un qui vous appelle ou vous écrit." }
+      limits:
+        - { s: verifie, t: "Prévoyez un plan de récupération : par exemple, un deuxième moyen de vérification ou des codes de secours." }
+        - { s: general, t: "La page officielle consultée ne donne pas de marche à suivre pour chaque service et ne compare pas texto, application et clé. Pour les détails d'un service précis, utilisez l'aide de ce service ou demandez à votre banque." }
+      sources:
+        - { org: "Centre canadien pour la cybersécurité", t: "Ajoutez des couches de protection grâce à l'authentification multifacteur", u: "https://www.cyber.gc.ca/fr/orientation/ajoutez-des-couches-de-protection-grace-lauthentification-multifacteur", d: "modifiée le 22 octobre 2020 ; plus ancienne que les autres sources" }
+en:
+  title: "How-to guides"
+  index_intro: "Short guides, one step at a time. Each step is labelled: “Official source” (confirmed in the cited page) or “General advice”."
+  index_url: "/en/how-to/"
+  guide_url: "/en/how-to/%s/"
+  open: "Open the guide →"
+  steps_h: "The steps"
+  sources_title: "Where these steps come from"
+  sources_note: "Pages checked on December 6, 2026. Phone menus vary by model and version: if a name differs, look for the closest word. The sources are in French (Canadian government and the phone makers' French help pages)."
+  limits_h: "Good to know"
+  call_cafc: "Call the Canadian Anti-Fraud Centre: 1-888-495-8501"
+  cafc_tel: "+18884958501"
+  back: "← All guides"
+  doubt: "A doubt right now? See what to do →"
+  guides:
+    - id: block-a-number
+      title: "Block a phone number"
+      summary: "iPhone and Android: stop a number from calling or texting you again."
+      intro: "Blocking a number takes less than a minute. Choose your type of phone."
+      sections:
+        - h: "On iPhone"
+          steps:
+            - { s: verifie, t: "Open the Phone app and tap “Recents”." }
+            - { s: verifie, t: "Tap the number you want to block." }
+            - { s: verifie, t: "Scroll to the bottom and tap “Block this Caller”." }
+            - { s: verifie, t: "For a text: open the conversation, tap the name or number at the top, scroll down and tap “Block this Caller”." }
+        - h: "On Android (Google Phone app)"
+          steps:
+            - { s: verifie, t: "Open the Phone app, then the call history (Recents)." }
+            - { s: verifie, t: "Tap a call from the number you want to block." }
+            - { s: verifie, t: "Tap “Block/Report spam”." }
+            - { s: general, t: "On other brands (Samsung, etc.) the buttons may be named differently: look for “Block” in the call or conversation details." }
+      limits:
+        - { s: general, t: "Blocking does not stop a scammer who switches numbers. If in doubt, do not call back: see the “I have a doubt” page." }
+      sources:
+        - { org: "Apple Support (Canadian French page)", t: "Bloquer des numéros de téléphone, des contacts et des adresses courriel sur votre iPhone ou iPad", u: "https://support.apple.com/fr-ca/111104", d: "published June 4, 2026; button names translated by us — your iPhone shows them in your language" }
+        - { org: "Google Phone app Help (French page)", t: "Bloquer ou débloquer un numéro de téléphone", u: "https://support.google.com/phoneapp/answer/6325463?hl=fr", d: "stored copy; some steps need Android 6.0 or newer; button names translated by us" }
+    - id: report-a-text
+      title: "Report a scam text to 7726"
+      summary: "Forward the suspicious message to 7726 (SPAM)."
+      intro: "Reporting a text helps providers block scammers. Do not touch any link in the message."
+      sections:
+        - h: "The steps"
+          steps:
+            - { s: verifie, t: "Do not click any link in the message." }
+            - { s: verifie, t: "Do not call the number given in the message. If needed, call the number on the back of your card." }
+            - { s: verifie, t: "Forward the suspicious message to 7726 (SPAM)." }
+            - { s: verifie, t: "You can also use your messaging app's report feature, or report to the Canadian Anti-Fraud Centre." }
+            - { s: general, t: "To forward: press and hold the message, then choose “More” or “Forward” (the name varies by phone), enter 7726 as the recipient and send." }
+            - { s: general, t: "After reporting, you can delete the message and block the number (see the “Block a number” guide)." }
+      limits:
+        - { s: general, t: "The official page we read does not detail the forwarding gestures for each phone model: the forwarding steps above are general." }
+      cafc: true
+      sources:
+        - { org: "Canadian Centre for Cyber Security", t: "Hameçonnage par message texte : comment se protéger (ITSAP.00.103) — French page", u: "https://www.cyber.gc.ca/fr/orientation/hameconnage-message-texte-se-proteger-contre-attaques-message-texte-itsap00103", d: "modified April 24, 2026" }
+    - id: spot-a-real-website
+      title: "Spot a real website"
+      summary: "The signs that should make you hesitate before buying or signing in."
+      intro: "A fake site can look very professional. No single sign proves a site is honest: count the warning signs instead."
+      sections:
+        - h: "Before you start"
+          steps:
+            - { s: verifie, t: "Go straight to the business's official site instead of clicking a link you received (text, email, ad, QR code)." }
+            - { s: general, t: "Type the address yourself, or use a bookmark you saved." }
+        - h: "Warning signs"
+          steps:
+            - { s: verifie, t: "Spelling mistakes in the site address, which imitates a real business." }
+            - { s: verifie, t: "A price far below usual, or an offer that is “too good to be true”." }
+            - { s: verifie, t: "No clear contact details, or vague or missing privacy, return and refund policies." }
+            - { s: verifie, t: "Pressure to act fast (“last chance”, limited offer)." }
+            - { s: verifie, t: "A request to pay by bank transfer, gift card or cryptocurrency." }
+            - { s: verifie, t: "Unexpected shipping or customs fees, or requests for personal information not needed for the purchase." }
+      limits:
+        - { s: verifie, t: "The padlock is not enough: do not rely only on a padlock icon. An encrypted connection does not guarantee a site is honest." }
+        - { s: verifie, t: "Grammar mistakes are no longer a reliable clue: a fraudulent site can be very well written." }
+        - { s: general, t: "At the slightest doubt, enter neither a credit card nor a password. You can call the business at a number found on an old bill or on its card." }
+      sources:
+        - { org: "Canadian Centre for Cyber Security", t: "Faire des achats en ligne en toute sécurité (ITSAP.00.071) — French page", u: "https://www.cyber.gc.ca/fr/orientation/faire-des-achats-en-ligne-en-toute-securite-itsap00071", d: "updated October 2026" }
+        - { org: "Get Cyber Safe (Pensez cybersécurité)", t: "Comment reconnaître un commerce en ligne frauduleux — French page", u: "https://www.pensezcybersecurite.gc.ca/fr/blogues/comment-reconnaitre-un-commerce-en-ligne-frauduleux", d: "2021 page; its padlock advice is less nuanced than the 2026 page above, which we follow" }
+    - id: simple-passwords
+      title: "Strong passwords, without the headache"
+      summary: "Passphrases and password managers, explained simply."
+      intro: "A passphrase is a string of words you remember easily. The longer it is, the stronger it is."
+      sections:
+        - h: "Create a passphrase"
+          steps:
+            - { s: verifie, t: "Choose a series of varied words: at least 4 words and 15 characters." }
+            - { s: verifie, t: "For a regular password, aim for at least 12 characters." }
+            - { s: verifie, t: "Use a different password or passphrase for every account, especially those holding sensitive information." }
+            - { s: general, t: "Avoid names of relatives, birthdays, famous quotes and examples seen in a guide." }
+        - h: "What is a password manager?"
+          steps:
+            - { s: verifie, t: "A tool that creates and stores passwords for you, if you find it hard to remember many." }
+            - { s: verifie, t: "Protect it with a strong password and two-step verification." }
+            - { s: verifie, t: "The official document advises storing only passwords for low-sensitivity accounts in it." }
+      limits:
+        - { s: general, t: "Get help from someone you trust to set up a manager, and never give a password by phone or text." }
+      sources:
+        - { org: "Canadian Centre for Cyber Security", t: "Pratiques exemplaires de création de phrases de passe et de mots de passe (ITSAP.30.032) — French PDF", u: "https://www.cyber.gc.ca/sites/default/files/ITSAP.30.032-exemplaires-creation-phrases-passe-mots-passe-fra.pdf", d: "February 2024" }
+    - id: two-step-verification
+      title: "Turn on two-step verification"
+      summary: "A second proof, besides your password, to protect your accounts."
+      intro: "With two-step verification (multi-factor authentication), a thief who knows your password cannot get in without the second item."
+      sections:
+        - h: "Understand"
+          steps:
+            - { s: verifie, t: "It asks for at least two different things: what you know (password), what you have (app, text, key) or what you are (fingerprint)." }
+            - { s: verifie, t: "Not every service offers it: check that yours does." }
+            - { s: verifie, t: "Start with accounts holding financial or personal information (bank, email)." }
+        - h: "Turning it on, in general"
+          steps:
+            - { s: general, t: "Sign in to your account and open the settings, “Security” or “Sign-in” section." }
+            - { s: general, t: "Look for “Two-step verification”, “2-step verification” or “Multi-factor authentication” and follow the instructions." }
+            - { s: general, t: "If you are given backup codes, store them safely: they help if you lose your phone." }
+            - { s: general, t: "Never give the code you receive to anyone who calls or writes to you." }
+      limits:
+        - { s: verifie, t: "Plan for recovery: for example, a second verification method or backup codes." }
+        - { s: general, t: "The official page we read gives no walkthrough for each service and does not compare text, app and key. For a specific service, use its help pages or ask your bank." }
+      sources:
+        - { org: "Canadian Centre for Cyber Security", t: "Ajoutez des couches de protection grâce à l'authentification multifacteur — French page", u: "https://www.cyber.gc.ca/fr/orientation/ajoutez-des-couches-de-protection-grace-lauthentification-multifacteur", d: "modified October 22, 2020; older than the other sources" }

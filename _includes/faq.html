@@ -1,0 +1,17 @@
+{%- assign _tl = site.data.bd_i18n[include.l] -%}
+{%- assign _f = site.data.faq[include.l] -%}
+<div class="bd cf faq">
+  <p class="doute-intro">{{ _f.intro }}</p>
+  <ul class="faq-index">
+    {%- for it in _f.items %}<li><a href="#q{{ forloop.index }}">{{ it.q }}</a></li>{% endfor %}
+  </ul>
+  {%- for it in _f.items %}
+  <section class="cf-sec" aria-labelledby="q{{ forloop.index }}">
+    <h2 id="q{{ forloop.index }}">{{ it.q }}</h2>
+    <p>{{ it.a }} <span class="tag {{ it.s }}">{% if it.s == "verifie" %}{{ _tl.official }}{% else %}{{ _tl.general }}{% endif %}</span></p>
+    <p class="muted"><b>{{ _f.src_h }} :</b> {% for s in it.src %}{{ s.org }} — <a href="{{ s.u }}" rel="noopener">{{ s.t }}</a> ({{ s.d }}){% unless forloop.last %} ; {% endunless %}{% endfor %}</p>
+    <p>{{ _f.more }} {% for l in it.links %}<a href="{{ l.u | relative_url }}">{{ l.t }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  </section>
+  {%- endfor %}
+  <p class="cf-doute"><a class="btn btn-neutre" href="{{ _tl.doubt_url | relative_url }}">{{ site.data.commentfaire[include.l].doubt }}</a></p>
+</div>
